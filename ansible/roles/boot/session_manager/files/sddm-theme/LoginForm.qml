@@ -19,7 +19,7 @@ Column {
     // ── Palette (bound from root) ─────────────────────────────────────────
     property color  cText:    "#e8e6f0"
     property color  cMuted:   "#6b6880"
-    property color  cMagenta: "#ff2d78"
+    property color  cMagenta: "#ff2d9b"
     property color  cCyan:    "#00f5ff"
     property color  cViolet:  "#bf5fff"
     property color  cRaised:  "#1a1b2e"
@@ -81,12 +81,12 @@ Column {
                 orientation: Gradient.Horizontal
                 GradientStop {
                     position: 0.0
-                    color: "#ff2d78"
+                    color: "#ff2d9b"
                     SequentialAnimation on color {
                         loops: Animation.Infinite
                         ColorAnimation { to: "#00f5ff"; duration: 1800; easing.type: Easing.InOutSine }
                         ColorAnimation { to: "#bf5fff"; duration: 1800; easing.type: Easing.InOutSine }
-                        ColorAnimation { to: "#ff2d78"; duration: 1800; easing.type: Easing.InOutSine }
+                        ColorAnimation { to: "#ff2d9b"; duration: 1800; easing.type: Easing.InOutSine }
                     }
                 }
                 GradientStop {
@@ -95,7 +95,7 @@ Column {
                     SequentialAnimation on color {
                         loops: Animation.Infinite
                         ColorAnimation { to: "#bf5fff"; duration: 1800; easing.type: Easing.InOutSine }
-                        ColorAnimation { to: "#ff2d78"; duration: 1800; easing.type: Easing.InOutSine }
+                        ColorAnimation { to: "#ff2d9b"; duration: 1800; easing.type: Easing.InOutSine }
                         ColorAnimation { to: "#00f5ff"; duration: 1800; easing.type: Easing.InOutSine }
                     }
                 }

@@ -53,7 +53,7 @@ GREEN   = "\033[38;2;80;250;123m"   if _tty else ""
 YELLOW  = "\033[38;2;241;250;140m"  if _tty else ""
 MUTED   = "\033[38;2;107;64;128m"   if _tty else ""
 TEXT    = "\033[38;2;232;213;255m"  if _tty else ""
-MAGENTA = "\033[38;2;255;45;120m"   if _tty else ""
+MAGENTA = "\033[38;2;255;45;155m"   if _tty else ""
 RESET   = "\033[0m"                  if _tty else ""
 
 STATE_META = {

@@ -18,7 +18,7 @@ Rectangle {
     readonly property color cSurface: "#12132a"
     readonly property color cRaised:  "#1a1b2e"
     readonly property color cBorder:  "#2a2840"
-    readonly property color cMagenta: "#ff2d78"
+    readonly property color cMagenta: "#ff2d9b"
     readonly property color cCyan:    "#00f5ff"
     readonly property color cViolet:  "#bf5fff"
     readonly property color cPink:    "#ff79c6"

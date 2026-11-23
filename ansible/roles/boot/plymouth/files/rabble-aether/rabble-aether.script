@@ -22,7 +22,7 @@
 
 # ── Palette (0..1 floats) ────────────────────────────────────────────────────
 void.r = 0.0392;   void.g = 0.0000;   void.b = 0.0627;   # #0a0010
-magenta.r = 1.0000; magenta.g = 0.1765; magenta.b = 0.4706; # #ff2d78
+magenta.r = 1.0000; magenta.g = 0.1765; magenta.b = 0.4706; # #ff2d9b
 cyan.r = 0.0000;   cyan.g = 0.9608;   cyan.b = 1.0000;   # #00f5ff
 violet.r = 0.7490; violet.g = 0.3725; violet.b = 1.0000; # #bf5fff
 text.r = 0.9098;   text.g = 0.9020;   text.b = 0.9412;   # #e8e6f0

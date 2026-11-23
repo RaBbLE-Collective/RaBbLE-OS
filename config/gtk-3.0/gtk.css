@@ -7,11 +7,11 @@
  * Palette: RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Palette.md
  * (hardcoded here — GTK3 user stylesheets don't inherit @define-color from installed themes)
  *
- *   #0a0010  void bg       #120025  surface / cards
- *   #1a0030  raised        #2a0050  border_dim
- *   #ff2d78  magenta       #00f5ff  cyan
- *   #bf5fff  violet        #f8f4ff  text (PRIMARY — must be bright)
- *   #8860aa  muted         #f7a8d4  soft pink
+ *   #0a0010  void bg       #12132a  surface / cards
+ *   #1a1b2e  raised        #2a2840  border_dim
+ *   #ff2d9b  magenta       #00f5ff  cyan
+ *   #bf5fff  violet        #e8e6f0  text (PRIMARY — must be bright)
+ *   #6b6880  muted         #ff79c6  soft pink
  */
 
 /* ── Selection — cyan accent (Aether preference over magenta base) ───────────── */
@@ -22,7 +22,7 @@ treeview row:selected,
 .view.cell:selected,
 iconview.cell:selected {
   background-color: rgba(0, 245, 255, 0.20);
-  color: #f8f4ff;
+  color: #e8e6f0;
 }
 
 .view row:selected:focus,
@@ -34,18 +34,18 @@ treeview row:selected:focus {
 .sidebar,
 .sidebar scrolledwindow,
 .sidebar viewport {
-  background-color: #120025;
-  color: #f8f4ff;
+  background-color: #12132a;
+  color: #e8e6f0;
 }
 
 .sidebar row {
-  background-color: #120025;
-  color: #f8f4ff;
+  background-color: #12132a;
+  color: #e8e6f0;
 }
 
 .sidebar row:hover {
   background-color: rgba(191, 95, 255, 0.18);
-  color: #f8f4ff;
+  color: #e8e6f0;
 }
 
 .sidebar row:selected {
@@ -54,7 +54,7 @@ treeview row:selected:focus {
 }
 
 .sidebar .heading label {
-  color: #8860aa;
+  color: #6b6880;
   font-size: smaller;
 }
 
@@ -73,7 +73,7 @@ paned > separator:hover {
 
 /* ── Scrollbars — magenta glowing thumb ───────────────────────────────── */
 scrollbar slider {
-  background-color: #ff2d78;
+  background-color: #ff2d9b;
   border-radius: 4px;
   min-width: 6px;
   min-height: 6px;
@@ -86,22 +86,22 @@ scrollbar slider:active { background-color: #00f5ff; }
 /* ── Column headers in list view ──────────────────────────────────── */
 .view column-header button,
 treeview header button {
-  background-color: #120025;
-  color: #8860aa;
+  background-color: #12132a;
+  color: #6b6880;
   border-bottom: 1px solid rgba(191, 95, 255, 0.35);
 }
 
 .view column-header button:hover,
 treeview header button:hover {
-  color: #f8f4ff;
+  color: #e8e6f0;
   background-color: rgba(191, 95, 255, 0.10);
 }
 
 /* ── Menu hover — magenta stripe ──────────────────────────────────── */
 menuitem:hover,
 menuitem:selected {
-  background-color: rgba(255, 45, 120, 0.16);
-  border-left: 2px solid #ff2d78;
+  background-color: rgba(255, 45, 155, 0.16);
+  border-left: 2px solid #ff2d9b;
 }
 
 /* ── Entry focus — cyan ring ─────────────────────────────────────── */
@@ -112,7 +112,7 @@ entry:focus {
 
 /* ── Statusbar — muted footer ─────────────────────────────────────── */
 statusbar {
-  background-color: #120025;
-  color: #8860aa;
+  background-color: #12132a;
+  color: #6b6880;
   border-top: 1px solid rgba(191, 95, 255, 0.20);
 }

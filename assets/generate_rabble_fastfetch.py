@@ -19,7 +19,7 @@ import pyfiglet
 
 # ── Palette (RaBbLE Synthwave Outrun) ─────────────────────────────────
 CY = "\033[38;5;51m"    # Electric Cyan    #00f5ff
-MG = "\033[38;5;197m"   # Hot Magenta      #ff2d78
+MG = "\033[38;5;197m"   # Hot Magenta      #ff2d9b
 VT = "\033[38;5;135m"   # Soft Violet      #bf5fff
 PK = "\033[38;5;205m"   # Outrun Pink      #ff79c6
 WH = "\033[97m"          # Bright White

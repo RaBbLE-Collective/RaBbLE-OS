@@ -28,7 +28,7 @@ H = ["     ", " ▄▄▄ ", " ▀▀▀ ", "     "]  # the hyphen: a one-cell b
 line = [w + h + o + " " + s for w, h, o, s in zip(word, H, O, S)]
 width = max(len(l) for l in line)
 # palette ramp (RaBbLE-Palette.md): cyan -> violet -> pink -> magenta, truecolor, by column
-ramp = [(0, 245, 255), (191, 95, 255), (255, 121, 198), (255, 45, 120)]
+ramp = [(0, 245, 255), (191, 95, 255), (255, 121, 198), (255, 45, 155)]
 def col(x):
     t = x / max(width - 1, 1) * (len(ramp) - 1)
     i = min(int(t), len(ramp) - 2)

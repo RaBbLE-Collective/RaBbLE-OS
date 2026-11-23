@@ -20,9 +20,9 @@
   --popover-foreground: 240 14% 92%;
 
   /* ── Accent / interactive ─────────────────────────────────────────────── */
-  --primary:          340 100% 58%;  /* #ff2d78  magenta */
+  --primary:          340 100% 58%;  /* #ff2d9b  magenta */
   --primary-foreground: 260 100% 3%; /* #0a0010  void — text on magenta */
-  --accent:           340 100% 58%;  /* #ff2d78  magenta */
+  --accent:           340 100% 58%;  /* #ff2d9b  magenta */
   --accent-foreground: 260 100% 3%;
 
   /* ── Secondary (cyan) ────────────────────────────────────────────────── */
@@ -39,7 +39,7 @@
   --ring:             280  60% 69%;  /* #bf5fff  violet */
 
   /* ── Destructive ─────────────────────────────────────────────────────── */
-  --destructive:      340 100% 58%;  /* #ff2d78  magenta (reuse) */
+  --destructive:      340 100% 58%;  /* #ff2d9b  magenta (reuse) */
   --destructive-foreground: 260 100% 3%;
 
   /* ── Wireframe sketch tokens (--wf-*) ───────────────────────────────── */

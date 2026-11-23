@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1920, 1200
 VOID = (10, 0, 16)
-MAGENTA = (255, 45, 120)
+MAGENTA = (255, 45, 155)
 CYAN = (0, 245, 255)
 VIOLET = (191, 95, 255)
 MUTED = (107, 104, 128)

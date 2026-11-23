@@ -3,8 +3,8 @@
 #
 # Border urgency tiers mirror the Hyprland active border gradient:
 #   low      → cyan  (#00f5ff)  — quiet, informational
-#   normal   → magenta (#ff2d78) — primary identity color
-#   critical → red   (#e05c6f)  — urgent, destructive
+#   normal   → magenta (#ff2d9b) — primary identity color
+#   critical → red   (#d60000)  — urgent, destructive
 
 # ── Layout ────────────────────────────────────────────────────────────────────
 width=360
@@ -22,8 +22,8 @@ font=JetBrainsMono Nerd Font Mono 11
 # ── Default (normal urgency) — magenta border ─────────────────────────────────
 background-color=#12132af0
 text-color=#e8e6f0ff
-border-color=#ff2d78ff
-progress-color=over #ff2d7840
+border-color=#ff2d9bff
+progress-color=over #ff2d9b40
 
 # ── Timeouts ──────────────────────────────────────────────────────────────────
 default-timeout=5000
@@ -48,13 +48,13 @@ default-timeout=3000
 [urgency=normal]
 background-color=#12132af0
 text-color=#e8e6f0ff
-border-color=#ff2d78ff
+border-color=#ff2d9bff
 default-timeout=5000
 
 # ── Urgency: critical — red border, no timeout ────────────────────────────────
 [urgency=critical]
 background-color=#0a0010f0
 text-color=#e8e6f0ff
-border-color=#e05c6fff
+border-color=#d60000ff
 border-size=3
 default-timeout=0

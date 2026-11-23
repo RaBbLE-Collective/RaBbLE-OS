@@ -38,7 +38,7 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' use-cache yes
 zstyle ':completion:*' cache-path "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompcache"
 zstyle ':completion:*:descriptions' format ' %F{#bf5fff}── %d ──%f'
-zstyle ':completion:*:warnings' format ' %F{#e05c6f}no matches%f'
+zstyle ':completion:*:warnings' format ' %F{#d60000}no matches%f'
 zstyle ':completion:*' group-name ''
 
 # ── Key bindings ──────────────────────────────────────────────────────────────
@@ -100,7 +100,7 @@ export RABBLE_ROOT="${HOME}/RaBbLE-OS"
 # Line 2: [muted]╰─ [magenta]❯   (red on error)
 _rabble_zsh_prompt() {
     local _exit=$?
-    local M=$'%F{198}'   # magenta  #ff2d78
+    local M=$'%F{198}'   # magenta  #ff2d9b
     local C=$'%F{51}'    # cyan     #00f5ff
     local V=$'%F{135}'   # violet   #bf5fff
     local R=$'%F{160}'   # red

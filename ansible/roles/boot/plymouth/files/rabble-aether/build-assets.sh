@@ -159,13 +159,13 @@ else
 fi
 
 # ── 4. Static overlay assets ─────────────────────────────────────────────────
-# Palette: #0a0010 void · #2a2840 border · #ff2d78 magenta · #00f5ff cyan
+# Palette: #0a0010 void · #2a2840 border · #ff2d9b magenta · #00f5ff cyan
 # · #1a1b2e raised — RaBbLE-Palette.md only.
 A="$THEME_DIR/assets"; mkdir -p "$A"
 ffmpeg -loglevel error -f lavfi -i "color=c=black@0.0:s=1920x1080,format=rgba" \
   -vf "geq=r=10:g=0:b=16:a='if(lt(mod(Y\,4)\,2)\,20\,0)'" -frames:v 1 -y "$A/scanlines.png"
 ffmpeg -loglevel error -f lavfi -i "color=c=0x2a2840:s=8x6" -frames:v 1 -y "$A/bar-track.png"
-ffmpeg -loglevel error -f lavfi -i "color=c=0xff2d78:s=8x6" -frames:v 1 -y "$A/bar-fill.png"
+ffmpeg -loglevel error -f lavfi -i "color=c=0xff2d9b:s=8x6" -frames:v 1 -y "$A/bar-fill.png"
 ffmpeg -loglevel error -f lavfi -i "color=c=black@0.0:s=14x14,format=rgba" \
   -vf "geq=r=0:g=245:b=255:a='if(lte(hypot(X-6.5\,Y-6.5)\,5)\,255\,if(lte(hypot(X-6.5\,Y-6.5)\,6.8)\,100\,0))'" \
   -frames:v 1 -y "$A/dot.png"

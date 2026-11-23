@@ -1,7 +1,7 @@
 // RaBbLE-OS :: niri trial session (niri 26.04, Fedora 44 `updates`)
 // Mirrors config/hypr/conf_d/{look,animations,input,env,autostart,keybinds,functionkeys}.lua
 // Palette: RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Palette.md only.
-//   #ff2d78 magenta · #00f5ff cyan · #bf5fff violet · #0a0010 void · #2a2840 border
+//   #ff2d9b magenta · #00f5ff cyan · #bf5fff violet · #0a0010 void · #2a2840 border
 // Deploy: ./RaBbLE-OS-dotctl.sh apply niri  (live-reloaded by niri; validate: niri validate -c config.kdl)
 // Bind map, gaps vs Hyprland: /tmp/rabble-crew/niri-trial.md
 
@@ -104,9 +104,9 @@ layout {
     }
     border {
         width 2
-        active-gradient from="#ff2d78" to="#00f5ff" angle=45
+        active-gradient from="#ff2d9b" to="#00f5ff" angle=45
         inactive-color "#2a2840"
-        urgent-color "#ff2d78"
+        urgent-color "#d60000"
     }
     // Shadows OFF: a soft shadow is a per-window blurred layer repainted on every swipe frame.
     // Re-enable by replacing `off` with `on` (softness 16 was the tuned value).
@@ -125,7 +125,7 @@ layout {
         width 4
         gap 4
         corner-radius 4
-        active-gradient from="#ff2d78" to="#00f5ff" angle=45
+        active-gradient from="#ff2d9b" to="#00f5ff" angle=45
         inactive-color "#2a2840"
     }
     struts {

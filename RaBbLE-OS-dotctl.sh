@@ -17,12 +17,12 @@ SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 # ── Colors ────────────────────────────────────────────────────────────────────
 
 if [[ -t 1 ]]; then
-  MAGENTA='\033[38;2;255;45;120m'
+  MAGENTA='\033[38;2;255;45;155m'
   CYAN='\033[38;2;0;245;255m'
   VIOLET='\033[38;2;191;95;255m'
   MUTED='\033[38;2;107;104;128m'
   TEXT='\033[38;2;232;230;240m'
-  RED='\033[38;2;224;92;111m'
+  RED='\033[38;2;214;0;0m'
   GREEN='\033[38;2;80;250;123m'
   YELLOW='\033[38;2;241;250;140m'
   BOLD='\033[1m'
@@ -136,7 +136,7 @@ declare -A BUNDLE_DESC=(
   [swappy]="Swappy screenshot editor — save_dir defaults to ~/Screenshots, panel shown, early-exit on save/copy"
   [claude]="Claude Code RaBbLE theme (themes only — settings.json is not managed)"
   [vscodium]="VSCodium user settings — activates RaBbLE Aether theme (theme artifacts deploy from Aether via Ansible)"
-  [kvantum]="Kvantum Qt theme — RaBbLE-Aether synthwave dark (void bg, #f8f4ff text, magenta+cyan accents)"
+  [kvantum]="Kvantum Qt theme — RaBbLE-Aether synthwave dark (void bg, #e8e6f0 text, magenta+cyan accents)"
   [kdeglobals]="KDE color scheme (~/.config/kdeglobals) — drives Dolphin/Kate view+window text color; Kvantum only styles widget frames, not palette text"
   [qt5ct]="Qt5 config (kvantum style, Papirus-Dark icons, Exo 2 / Share Tech Mono fonts)"
   [qt6ct]="Qt6 config (kvantum style, Papirus-Dark icons, Exo 2 / Share Tech Mono fonts)"

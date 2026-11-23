@@ -3,8 +3,8 @@
 # Palette source: grimoire/RaBbLE-Palette.md
 
 # ── LS_COLORS — approximate RaBbLE palette via ANSI 256 ──────────────────────
-# 198 ≈ #ff2d78 magenta   135 ≈ #bf5fff violet   51 ≈ #00f5ff cyan
-# 84  ≈ #50fa7b green     214 ≈ #f1fa8c yellow   160 ≈ #e05c6f red
+# 198 ≈ #ff2d9b magenta   135 ≈ #bf5fff violet   51 ≈ #00f5ff cyan
+# 84  ≈ #50fa7b green     214 ≈ #f1fa8c yellow   160 ≈ #d60000 red
 LS_COLORS='rs=0'
 LS_COLORS+=':di=38;5;135'          # directory        → violet
 LS_COLORS+=':ln=38;5;51'           # symlink          → cyan
@@ -49,8 +49,8 @@ export BAT_THEME="Dracula"
 # ── fzf ───────────────────────────────────────────────────────────────────────
 export FZF_DEFAULT_OPTS="
   --color=bg:#0a0010,bg+:#12132a,fg:#e8e6f0,fg+:#e8e6f0
-  --color=hl:#ff2d78,hl+:#ff2d78,border:#2a2840,header:#6b6880
-  --color=info:#bf5fff,prompt:#ff2d78,pointer:#00f5ff
+  --color=hl:#ff2d9b,hl+:#ff2d9b,border:#2a2840,header:#6b6880
+  --color=info:#bf5fff,prompt:#ff2d9b,pointer:#00f5ff
   --color=marker:#50fa7b,spinner:#00f5ff
   --height=40% --layout=reverse --border=rounded
 "

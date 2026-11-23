@@ -14,12 +14,12 @@ from PIL import Image, ImageDraw, ImageFilter
 
 # ── Palette ───────────────────────────────────────────────────────────────────
 BG        = (10,  0,  16)    # #0a0010 deep void
-SURFACE   = (18,  0,  37)    # #120025 elevated surface
-PRIMARY   = (255, 45, 120)   # #ff2d78 hot magenta
+SURFACE   = (18,  19,  42)    # #12132a elevated surface
+PRIMARY   = (255, 45, 155)   # #ff2d9b hot magenta
 ACCENT    = (0,  245, 255)   # #00f5ff electric cyan
 VIOLET    = (191, 95, 255)   # #bf5fff soft violet
-TEXT      = (232, 213, 255)  # #e8d5ff off-white purple tint
-MUTED     = (136, 96, 170)   # #8860aa muted purple
+TEXT      = (232, 230, 240)  # #e8e6f0 off-white purple tint
+MUTED     = (107, 104, 128)   # #6b6880 muted purple
 
 W, H = 1920, 1080
 HORIZON_Y = int(H * 0.58)   # Where the grid meets the sky
