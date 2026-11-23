@@ -84,7 +84,7 @@
 
 - name: qt-gtk-theme | deploy GTK3 user personality layer (RaBbLE-OS cascade on Aether theme)
   ansible.builtin.copy:
-    content: "{{ lookup('file', dotfiles_repo_root + '/config/gtk-3.0/gtk.css') }}"
+    content: "{{ lookup('file', dotfiles_repo_root + '/config/gtk-3.0/gtk.css', rstrip=False) }}"
     dest: "{{ rabble_home }}/.config/gtk-3.0/gtk.css"
     owner: "{{ rabble_user }}"
     group: "{{ rabble_user }}"
@@ -196,14 +196,16 @@
   tags: [apps, theming, icons]
 
 - name: qt-gtk-theme | tint Papirus-Dark folders magenta
+  # it writes to /usr/share/icons, and calls sudo by itself (no terminal here) when it is not root
   ansible.builtin.command: papirus-folders --color magenta --theme Papirus-Dark
-  become: false
+  become: true
   changed_when: false
   tags: [apps, theming, icons]
 
 # ── Apply GTK theme via gsettings (dconf) ─────────────────────────────────────
 # Needed for apps that read org.gnome.desktop.interface instead of settings.ini.
 # Runs as the user — become: false, DBUS_SESSION_BUS_ADDRESS must be set.
+# The uid is looked up by name: facts gathered as root report user_uid 0.
 
 - name: qt-gtk-theme | apply GTK theme via gsettings
   ansible.builtin.command: >
@@ -211,7 +213,7 @@
   become: false
   changed_when: false
   environment:
-    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ ansible_facts['user_uid'] }}/bus"
+    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ lookup('pipe', 'id -u ' ~ rabble_user) }}/bus"
   tags: [apps, theming, gtk]
 
 - name: qt-gtk-theme | apply icon theme via gsettings
@@ -220,16 +222,26 @@
   become: false
   changed_when: false
   environment:
-    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ ansible_facts['user_uid'] }}/bus"
+    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ lookup('pipe', 'id -u ' ~ rabble_user) }}/bus"
+  tags: [apps, theming, gtk]
+
+# Bibata is a manual download (manifest.yml): do not select a cursor that is not there
+- name: qt-gtk-theme | look for the Bibata cursor
+  ansible.builtin.stat:
+    path: "{{ item }}/Bibata-Modern-Classic"
+  loop: ["{{ rabble_home }}/.local/share/icons", "/usr/share/icons"]
+  register: bibata
+  become: false
   tags: [apps, theming, gtk]
 
 - name: qt-gtk-theme | apply cursor theme via gsettings
   ansible.builtin.command: >
     gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Classic'
+  when: bibata.results | selectattr('stat.exists') | list | length > 0
   become: false
   changed_when: false
   environment:
-    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ ansible_facts['user_uid'] }}/bus"
+    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ lookup('pipe', 'id -u ' ~ rabble_user) }}/bus"
   tags: [apps, theming, gtk]
 
 - name: qt-gtk-theme | apply font via gsettings
@@ -238,7 +250,7 @@
   become: false
   changed_when: false
   environment:
-    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ ansible_facts['user_uid'] }}/bus"
+    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ lookup('pipe', 'id -u ' ~ rabble_user) }}/bus"
   tags: [apps, theming, gtk]
 
 - name: qt-gtk-theme | prefer dark theme via gsettings
@@ -247,5 +259,5 @@
   become: false
   changed_when: false
   environment:
-    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ ansible_facts['user_uid'] }}/bus"
+    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ lookup('pipe', 'id -u ' ~ rabble_user) }}/bus"
   tags: [apps, theming, gtk]
