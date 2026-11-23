@@ -1,6 +1,37 @@
 #!/usr/bin/env bash
-# rabble-lock — lock the session. The one place that knows which locker is in use.
-# Compositor-agnostic: swap the locker here (Quickshell lock later) and every WM follows.
+# rabble-lock: lock the session. The one place that knows which locker is in use, so every compositor follows.
+#   Quickshell first (the RaBbLE-Aether lock). hyprlock if Quickshell is missing, does not lock in time, or dies while locked:
+#   the compositor keeps the screen locked when a locker dies, and the next locker takes over.
+# RABBLE_LOCK_WITH=hyprlock skips Quickshell.
 set -u
-pidof hyprlock >/dev/null 2>&1 && exit 0   # never stack lockers
-exec hyprlock -c "$HOME/.config/hypr/hyprlock.conf"
+run="${XDG_RUNTIME_DIR:?}/rabble-lock"
+conf="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/rabble-lock"
+WAIT=50   # tenths of a second Quickshell has to lock
+
+mkdir -p "$run"
+exec 9>"$run/one"
+flock -n 9 || exit 0                              # never stack lockers
+pidof hyprlock >/dev/null 2>&1 && exit 0
+
+fallback() { exec hyprlock -c "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hyprlock.conf" 9>&-; }
+
+qs="$(command -v quickshell || command -v qs || true)"
+[[ "${RABBLE_LOCK_WITH:-}" == hyprlock || -z "$qs" || ! -f "$conf/shell.qml" ]] && fallback
+
+rm -f "$run/secure" "$run/unlocked"
+RABBLE_LOCK_STATE="$run" "$qs" -p "$conf" 9>&- >"$run/log" 2>&1 &
+pid=$!
+for ((i = 0; i < WAIT; i++)); do
+  [[ -f "$run/secure" ]] && break
+  kill -0 "$pid" 2>/dev/null || break
+  sleep 0.1
+done
+if [[ ! -f "$run/secure" ]]; then
+  kill -9 "$pid" 2>/dev/null
+  echo "rabble-lock: Quickshell did not lock (see $run/log), using hyprlock" >&2
+  fallback
+fi
+wait "$pid"
+[[ -f "$run/unlocked" ]] && exit 0
+echo "rabble-lock: Quickshell ended while locked (see $run/log), using hyprlock" >&2
+fallback

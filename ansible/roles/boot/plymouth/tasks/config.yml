@@ -1,9 +1,7 @@
 ---
 # boot/plymouth/tasks/config.yml
-# Deploys the rabble-aether boot splash — a frame-player port of the canonical
-# RaBbLE-Boot.html animation. Entity frames are pre-captured into
-# RaBbLE-Aether/themes/plymouth/frames/ by build-assets.sh beside them; Ansible
-# only deploys what is committed — it never runs the capture.
+# Deploys the rabble-aether boot splash. Every picture in it is drawn by NeBuLA and Aether through
+# RaBbLE-Aether/themes/boot/build.mjs (spell: boot-art.sh); Ansible deploys what is committed and never draws.
 
 - name: Create rabble system fonts directory
   ansible.builtin.file:
@@ -17,7 +15,7 @@
 
 - name: Install Orbitron variable font
   ansible.builtin.copy:
-    src: "{{ aether_repo_root }}/themes/plymouth/fonts/Orbitron-Variable.ttf"
+    src: "{{ aether_repo_root }}/themes/fonts/Orbitron-Variable.ttf"
     dest: /usr/share/fonts/rabble-fonts/Orbitron-Variable.ttf
     owner: root
     group: root
@@ -26,15 +24,13 @@
   notify: [rebuild font cache, rebuild initrd]
   tags: [boot, plymouth, config]
 
+# rsync, not copy: frames that no longer exist must leave, or they ride along in every initramfs
 - name: Deploy rabble-aether Plymouth theme
-  ansible.builtin.copy:
-    src: "{{ aether_repo_root }}/themes/plymouth/"
-    dest: /usr/share/plymouth/themes/rabble-aether/
-    owner: root
-    group: root
-    directory_mode: "0755"
-    mode: "0644"
+  ansible.builtin.command:
+    argv: [rsync, -rLc, --delete, "--chmod=D755,F644", "--out-format=%n", "{{ aether_repo_root }}/themes/plymouth/", /usr/share/plymouth/themes/rabble-aether/]
   become: true
+  register: plymouth_theme
+  changed_when: plymouth_theme.stdout | length > 0
   notify: rebuild initrd
   tags: [boot, plymouth, config]
 

@@ -99,6 +99,7 @@ hl.config({
     misc = {
         disable_hyprland_logo = true,
         disable_splash_rendering = true,
+        allow_session_lock_restore = true, -- if the locker dies, rabble-lock's fallback may take over
         mouse_move_enables_dpms = true,
         key_press_enables_dpms = true,
         vrr = 1,

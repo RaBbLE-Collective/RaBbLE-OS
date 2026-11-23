@@ -94,7 +94,7 @@ else
 
   note "theme files in initramfs : ${theme_files}"
   [[ "${theme_files:-0}" -gt 5 ]] && F_THEME_IN_INITRAMFS="yes" || F_THEME_IN_INITRAMFS="NO"
-  printf '%s\n' "$LS" | grep -E "themes/${THEME}/.*(\.script|wm-step|entity|bg-liminal)" | head -6 | sed 's/^/     /'
+  printf '%s\n' "$LS" | grep -E "themes/${THEME}/.*(\.script|wordmark|boot-0|bg)" | head -6 | sed 's/^/     /'
 
   if [[ -n "$script_so" ]]; then note "✓ script plugin : $script_so"; F_SCRIPT_PLUGIN="yes"
   else note "✗ script plugin : MISSING (a ModuleName=script theme cannot render → black)"; F_SCRIPT_PLUGIN="NO"; fi

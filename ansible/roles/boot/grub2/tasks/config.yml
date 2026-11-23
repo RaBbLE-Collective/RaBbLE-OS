@@ -50,8 +50,7 @@
   become: true
   tags: [boot, grub, theme]
 
-# Deploy theme.txt + the pre-rendered liminal background only — NOT build-grub-bg.py,
-# which is a build-time generator and has no business living in /boot.
+# GRUB as the Pocket Deck. theme.j2 and the pictures are written by RaBbLE-Aether/themes/boot/build.mjs.
 - name: Deploy GRUB theme.txt
   ansible.builtin.template:
     src: "{{ aether_repo_root }}/themes/grub/theme.j2"
@@ -63,49 +62,42 @@
   notify: rebuild grub config
   tags: [boot, grub, theme]
 
-- name: Deploy GRUB liminal background (24bpp RGB, GRUB requires <=24bpp)
+- name: Deploy GRUB pictures (RGB, GRUB reads <=24bpp)
   ansible.builtin.copy:
-    src: "{{ aether_repo_root }}/themes/grub/grub-bg.png"
-    dest: /boot/grub2/themes/rabble/grub-bg.png
+    src: "{{ aether_repo_root }}/themes/grub/{{ item }}"
+    dest: "/boot/grub2/themes/rabble/{{ item }}"
     owner: root
     group: root
     mode: "0644"
+  loop: [deck.png, select_w.png, select_c.png, select_e.png]
   become: true
   notify: rebuild grub config
   tags: [boot, grub, theme]
 
-- name: Find Noto Sans Regular TTF for GRUB font generation
-  ansible.builtin.find:
-    paths: /usr/share/fonts
-    patterns:
-      - "NotoSans-Regular.ttf"
-      - "Noto_Sans-Regular.ttf"
-      - "NotoSans[wght].ttf"
-    recurse: true
-  register: noto_sans_ttf
+# grub2-mkfont adds the style and size to the name itself: "RaBbLE Mono" becomes "RaBbLE Mono Regular 28". Naming it
+# "... Regular" here (until S360) made "Regular Regular", so no font in the theme ever matched.
+- name: Generate GRUB theme fonts
+  ansible.builtin.command:
+    argv: [grub2-mkfont, "--size={{ item.size }}", "--name={{ item.name }}", "--output=/boot/grub2/themes/rabble/{{ item.file }}{{ item.size }}.pf2", "{{ item.ttf }}"]
+    creates: "/boot/grub2/themes/rabble/{{ item.file }}{{ item.size }}.pf2"
+  vars:
+    k: "{{ (rabble_grub_theme_body | default(16) | float) / 16 }}"
+    mono: "{{ aether_repo_root }}/themes/fonts/ShareTechMono-Regular.ttf"
+    term: /usr/share/fonts/jetbrains-mono-fonts/JetBrainsMono-Regular.otf
+  loop:
+    - { name: "RaBbLE Mono", file: mono, size: "{{ (28 * (k | float)) | round | int }}", ttf: "{{ mono }}" }   # menu
+    - { name: "RaBbLE Mono", file: mono, size: "{{ (22 * (k | float)) | round | int }}", ttf: "{{ mono }}" }   # countdown
+    - { name: "RaBbLE Term", file: term, size: "{{ (12 * (k | float)) | round | int }}", ttf: "{{ term }}" }   # console and editor: 80x24 has to fit the Deck's screen
+  become: true
+  notify: rebuild grub config
   tags: [boot, grub, theme]
 
-- name: Generate GRUB theme fonts from Noto Sans
-  # grub2-mkfont embeds the name via -n so theme.txt references are predictable.
-  # Falls back gracefully — GRUB uses its built-in unifont if .pf2 is missing.
-  ansible.builtin.command:
-    cmd: >
-      grub2-mkfont
-      --size={{ item.size }}
-      --name="RaBbLE UI Regular"
-      --output=/boot/grub2/themes/rabble/noto{{ item.size }}.pf2
-      {{ noto_sans_ttf.files[0].path }}
-    creates: "/boot/grub2/themes/rabble/noto{{ item.size }}.pf2"
+- name: Remove what older RaBbLE GRUB themes left
+  ansible.builtin.shell: |
+    cd /boot/grub2/themes/rabble && n=$(ls noto*.pf2 grub-bg.png 2>/dev/null | wc -l); rm -f noto*.pf2 grub-bg.png; echo "$n"
   become: true
-  when: noto_sans_ttf.files | length > 0
-  loop:
-    - { size: 12 }   # 1080p hint
-    - { size: 16 }   # 1080p body / GRUB default
-    - { size: 18 }   # 1080p subtitle
-    - { size: 24 }   # 4K hint
-    - { size: 32 }   # 4K body / GRUB default
-    - { size: 36 }   # 1080p title / 4K subtitle
-    - { size: 72 }   # 4K title
+  register: grub_old
+  changed_when: grub_old.stdout | trim != '0'
   notify: rebuild grub config
   tags: [boot, grub, theme]
 

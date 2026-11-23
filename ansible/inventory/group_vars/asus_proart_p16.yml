@@ -90,8 +90,7 @@ rabble_grub_timeout_style: "hidden"
 # liminal bg visible in the quarter — until amdgpu KMS switched to native ~3s later.
 # A native payload makes simpledrm fill the panel AND removes the mid-boot resolution
 # switch (simpledrm 4K → amdgpu 4K, no change). ⚠ UNVERIFIED — reboot-test this.
-# NOTE: Plymouth then renders at 4K; entity/wordmark PNGs look small until their
-# capture resolution is bumped in build-assets.sh (separate visual-polish follow-up).
+# Plymouth then renders at 4K; its pictures are drawn at 4K (RaBbLE-Aether/themes/boot).
 rabble_grub_gfxpayload: "3840x2400x32"
 
 # ── Boot / Plymouth ───────────────────────────────────────────

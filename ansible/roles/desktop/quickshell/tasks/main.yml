@@ -1,5 +1,3 @@
 ---
-# desktop/quickshell/tasks/main.yml — STUB
-- { ansible.builtin.include_tasks: packages.yml, tags: [desktop, quickshell, packages] }
-- { ansible.builtin.include_tasks: config.yml,   tags: [desktop, quickshell, config]   }
-- { ansible.builtin.include_tasks: dotfiles.yml, tags: [desktop, quickshell, dotfiles] }
+# desktop/quickshell/tasks/main.yml: the package only. The lock's files are Aether's (dotctl apply aether).
+- { ansible.builtin.include_tasks: packages.yml, tags: [desktop, quickshell, packages], when: "quickshell_tasks_only is not defined" }

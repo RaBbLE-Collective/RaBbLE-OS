@@ -6,6 +6,7 @@
       - plymouth
       - plymouth-plugin-script
       - plymouth-plugin-label
+      - rsync
     state: present
   become: true
   tags: [boot, plymouth, packages]

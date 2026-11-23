@@ -599,9 +599,18 @@ packages:
     edition: core
     ks: false
 
+  - name: quickshell
+    category: compositor.lock
+    reason: The lock screen (RaBbLE-Aether/themes/lock), started only by rabble-lock
+    source: fedora
+    platform: all
+    layer: compositor
+    edition: core
+    ks: false
+
   - name: hyprlock
     category: compositor.lock
-    reason: Screen locker — launched only via rabble-lock (config/rabble-shell/bin), on Hyprland and niri, by hypridle before-sleep and the lock keybind
+    reason: Fallback screen locker — rabble-lock (config/rabble-shell/bin) uses it when the Quickshell lock is missing, does not lock, or dies
     source: "copr:lionheartp/Hyprland"
     platform: all
     layer: compositor
