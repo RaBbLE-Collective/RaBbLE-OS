@@ -14,7 +14,7 @@
 - name: plans | inject Aether theme override into global.css
   ansible.builtin.blockinfile:
     path: "{{ item.path }}"
-    block: "{{ lookup('ansible.builtin.file', role_path + '/files/aether-theme-override.css') }}"
+    block: "{{ lookup('ansible.builtin.file', aether_repo_root + '/themes/plans/aether-theme-override.css') }}"
     marker: "/* {mark} AETHER THEME OVERRIDE (ansible managed) */"
     insertafter: EOF
   loop: "{{ _plans_global_css.files }}"

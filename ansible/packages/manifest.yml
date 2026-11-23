@@ -453,9 +453,9 @@ packages:
     edition: core
     ks: false
 
-  # Orbitron Variable: not in Fedora repos — bundled as TTF in boot/plymouth/files/rabble-aether/fonts/
+  # Orbitron Variable: not in Fedora repos — bundled as TTF in RaBbLE-Aether/themes/plymouth/fonts/
   # Ansible copies to /usr/share/fonts/rabble-fonts/ and rebuilds font cache (boot/plymouth/tasks/config.yml)
-  # Also bundled in sddm-theme/assets/fonts/ for FontLoader use in the SDDM greeter
+  # Also bundled in RaBbLE-Aether/themes/sddm/assets/fonts/ for FontLoader use in the SDDM greeter
 
   # Bibata cursor: manual download — not available in Fedora repos
   # HYPRCURSOR_THEME=Bibata-Modern-Classic set in env.conf

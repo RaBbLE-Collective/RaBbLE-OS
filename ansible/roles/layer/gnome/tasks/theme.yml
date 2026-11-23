@@ -7,48 +7,14 @@
 # gets the Aether look with zero manual gsettings commands — the "standard
 # install path for other users" goal.
 #
-# Theme CSS source: {{ aether_repo_root }}/themes/ (same source
-# apps/tasks/qt-gtk-theme.yml uses for Mark's per-user installed theme) —
-# reused here, not re-authored, to avoid a third copy of the same CSS.
+# Theme files: Aether's, put in place by its own installer (RaBbLE-Aether/themes/install.sh --system).
 
-- name: gnome-theme | create system GTK3 theme dir
-  ansible.builtin.file:
-    path: /usr/share/themes/RaBbLE-Aether/gtk-3.0
-    state: directory
-    mode: '0755'
+- name: gnome-theme | install the Aether theme for every account
+  ansible.builtin.command:
+    argv: [bash, "{{ aether_repo_root }}/themes/install.sh", apply, --system, gtk, kvantum, kde, qt]
   become: true
-  tags: [layer, gnome, theme]
-
-- name: gnome-theme | create system GTK4 theme dir
-  ansible.builtin.file:
-    path: /usr/share/themes/RaBbLE-Aether/gtk-4.0
-    state: directory
-    mode: '0755'
-  become: true
-  tags: [layer, gnome, theme]
-
-- name: gnome-theme | deploy system theme index.theme (from Aether)
-  ansible.builtin.copy:
-    src: "{{ aether_repo_root }}/themes/gtk3/index.theme"
-    dest: /usr/share/themes/RaBbLE-Aether/index.theme
-    mode: '0644'
-  become: true
-  tags: [layer, gnome, theme]
-
-- name: gnome-theme | deploy system GTK3 theme CSS (from Aether)
-  ansible.builtin.copy:
-    src: "{{ aether_repo_root }}/themes/gtk3/aether-gtk3.css"
-    dest: /usr/share/themes/RaBbLE-Aether/gtk-3.0/gtk.css
-    mode: '0644'
-  become: true
-  tags: [layer, gnome, theme]
-
-- name: gnome-theme | deploy system GTK4 override CSS (from Aether — libadwaita partial)
-  ansible.builtin.copy:
-    src: "{{ aether_repo_root }}/themes/gtk4/aether-gtk4.css"
-    dest: /usr/share/themes/RaBbLE-Aether/gtk-4.0/gtk.css
-    mode: '0644'
-  become: true
+  register: aether_system
+  changed_when: "': 0 changed' not in aether_system.stdout"
   tags: [layer, gnome, theme]
 
 - name: gnome-theme | install papirus-folders script (idempotent — shared w/ apps/qt-gtk-theme)

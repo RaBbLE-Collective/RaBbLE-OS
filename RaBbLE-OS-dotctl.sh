@@ -61,6 +61,7 @@ _firefox_profile_dir() {
 # SRC paths are relative to SCRIPT_DIR.
 
 declare -A BUNDLE_SRC=(
+  [aether]="../RaBbLE-Aether/themes"   # every native theme; its own installer puts it in place
   [hypr]="config/hypr"
   [niri]="config/niri"
   [rabble-shell]="config/rabble-shell"
@@ -77,18 +78,12 @@ declare -A BUNDLE_SRC=(
   [mako]="config/mako"
   [swayosd]="config/swayosd"
   [swappy]="config/swappy"
-  [claude]="config/claude/themes"
   [vscodium]="config/vscodium/User"
-  [kvantum]="config/kvantum"
-  [kdeglobals]="config/kdeglobals"
-  [qt5ct]="config/qt5ct"
-  [qt6ct]="config/qt6ct"
-  [gtk3]="config/gtk-3.0"
-  [color-schemes]="config/color-schemes"
   [firefox]="config/firefox"
 )
 
 declare -A BUNDLE_DEST=(
+  [aether]="${HOME}"
   [hypr]="${HOME}/.config/hypr"
   [niri]="${HOME}/.config/niri"
   [rabble-shell]="${HOME}/.config/rabble-shell"
@@ -105,18 +100,12 @@ declare -A BUNDLE_DEST=(
   [mako]="${HOME}/.config/mako"
   [swayosd]="${HOME}/.config/swayosd"
   [swappy]="${HOME}/.config/swappy"
-  [claude]="${HOME}/.claude/themes"
   [vscodium]="${HOME}/.config/VSCodium/User"
-  [kvantum]="${HOME}/.config/Kvantum"
-  [kdeglobals]="${HOME}/.config"
-  [qt5ct]="${HOME}/.config/qt5ct"
-  [qt6ct]="${HOME}/.config/qt6ct"
-  [gtk3]="${HOME}/.config/gtk-3.0"
-  [color-schemes]="${HOME}/.local/share/color-schemes"
   [firefox]="$(_firefox_profile_dir)"
 )
 
 declare -A BUNDLE_DESC=(
+  [aether]="RaBbLE-Aether: GTK, Qt, KDE, Kvantum, Waybar, Kitty, Mako, Fuzzel, swayOSD, yazi, Claude, Firefox, VSCodium (RaBbLE-Aether/themes/manifest)"
   [hypr]="Hyprland compositor config"
   [niri]="niri compositor trial config (scrolling columns; Hyprland look-alike, pairs with waybar config-niri.jsonc)"
   [rabble-shell]="RaBbLE shell: compositor-agnostic lock, idle, dpms (bin/ + idle.conf)"
@@ -133,24 +122,17 @@ declare -A BUNDLE_DESC=(
   [mako]="Mako notification daemon config (config/mako/config → ~/.config/mako/config)"
   [swayosd]="swayOSD volume/brightness overlay — RaBbLE-Aether gradient ring + flowing text"
   [swappy]="Swappy screenshot editor — save_dir defaults to ~/Screenshots, panel shown, early-exit on save/copy"
-  [claude]="Claude Code RaBbLE theme (themes only — settings.json is not managed)"
   [vscodium]="VSCodium user settings — activates RaBbLE Aether theme (theme artifacts deploy from Aether via Ansible)"
-  [kvantum]="Kvantum Qt theme — RaBbLE-Aether synthwave dark (void bg, #e8e6f0 text, magenta+cyan accents)"
-  [kdeglobals]="KDE color scheme (~/.config/kdeglobals) — drives Dolphin/Kate view+window text color; Kvantum only styles widget frames, not palette text"
-  [qt5ct]="Qt5 config (kvantum style, Papirus-Dark icons, Exo 2 / Share Tech Mono fonts)"
-  [qt6ct]="Qt6 config (kvantum style, Papirus-Dark icons, Exo 2 / Share Tech Mono fonts)"
-  [gtk3]="GTK3 user stylesheet — Aether palette overlay (sidebar, selection, scrollbars, menus)"
-  [color-schemes]="KDE color scheme .colors file → ~/.local/share/color-schemes (KColorScheme registration)"
   [firefox]="Firefox Aether theme → active profile (chrome/*.css symlinked from RaBbLE-Aether, user.js prefs)"
 )
 
-BUNDLE_ORDER=(hypr niri rabble-shell systemd-user xdg-desktop-portal wallpapers waybar quickshell kitty fastfetch fuzzel zsh bash mako swayosd swappy claude vscodium kvantum kdeglobals color-schemes qt5ct qt6ct gtk3 firefox)
+BUNDLE_ORDER=(aether hypr niri rabble-shell systemd-user xdg-desktop-portal wallpapers waybar quickshell kitty fastfetch fuzzel zsh bash mako swayosd swappy vscodium firefox)
 
 # Post-apply hooks — run after a bundle's files are deployed.
 # Only set for bundles that need more than a file copy (e.g. patching a config key).
 # Each value is a shell function name defined below.
 declare -A BUNDLE_POST_APPLY=(
-  [claude]="_post_apply_claude"
+  [aether]="_post_apply_claude"
   [waybar]="_post_apply_waybar"
 )
 
@@ -280,10 +262,13 @@ resolve_bundles() {
   if [[ "$arg" == "all" ]]; then
     echo "${BUNDLE_ORDER[@]}"
   else
+    case "$arg" in claude|kvantum|kdeglobals|qt5ct|qt6ct|gtk3|color-schemes) fail "'$arg' is part of Aether now: dotctl apply aether (or RaBbLE-Aether/themes/install.sh apply)" ;; esac
     bundle_exists "$arg" || fail "Unknown bundle: '$arg'. Known: ${BUNDLE_ORDER[*]}"
     echo "$arg"
   fi
 }
+
+AETHER="${SCRIPT_DIR}/../RaBbLE-Aether/themes/install.sh"
 
 # Walk all source files in a bundle, invoke: callback src_file dest_file rel_path
 walk_bundle() {
@@ -333,11 +318,17 @@ _apply_file() {
 
 cmd_apply() {
   local -a bundles
-  read -ra bundles <<< "$(resolve_bundles "${1:-all}")"
+  local names; names="$(resolve_bundles "${1:-all}")" || { echo "$names"; exit 1; }
+  read -ra bundles <<< "$names"
 
   for bundle in "${bundles[@]}"; do
     pulse "Applying: ${BUNDLE_DESC[$bundle]}"
-    walk_bundle "$bundle" _apply_file
+    if [[ "$bundle" == aether ]]; then
+      [[ -f "$AETHER" ]] || { warn "RaBbLE-Aether is not cloned beside RaBbLE-OS, skipping the theme"; continue; }
+      bash "$AETHER" apply
+    else
+      walk_bundle "$bundle" _apply_file
+    fi
     local post_fn="${BUNDLE_POST_APPLY[$bundle]:-}"
     [[ -n "$post_fn" ]] && "$post_fn"
     ok "Bundle '${bundle}' deployed. // %CONFIG_APPLIED%"
@@ -363,6 +354,7 @@ cmd_pull() {
   [[ -z "$bundle" ]] && fail "pull requires a specific bundle. Usage: dotctl pull BUNDLE"
   bundle_exists "$bundle" || fail "Unknown bundle: '$bundle'. Known: ${BUNDLE_ORDER[*]}"
 
+  [[ "$bundle" == aether ]] && fail "Aether is edited in RaBbLE-Aether/themes, not pulled from the machine"
   pulse "Pulling deployed config → repo: ${BUNDLE_DESC[$bundle]}"
   warn "This overwrites repo files with whatever is live in ${BUNDLE_DEST[$bundle]}."
   read -rp "$(echo -e "${RED}  Confirm pull for '${bundle}'? [y/N]: ${RESET}")" confirm
@@ -400,7 +392,8 @@ _status_file() {
 
 cmd_status() {
   local -a bundles
-  read -ra bundles <<< "$(resolve_bundles "${1:-all}")"
+  local names; names="$(resolve_bundles "${1:-all}")" || { echo "$names"; exit 1; }
+  read -ra bundles <<< "$names"
 
   echo
   pulse "RaBbLE-OS Dotfile Status"
@@ -410,7 +403,7 @@ cmd_status() {
     printf "  ${BOLD}${CYAN}%s${RESET}  —  %s\n" "$bundle" "${BUNDLE_DESC[$bundle]}"
     printf "  ${MUTED}%-44s %s${RESET}\n" "FILE" "STATE"
     divider
-    walk_bundle "$bundle" _status_file
+    if [[ "$bundle" == aether ]]; then bash "$AETHER" status || true; else walk_bundle "$bundle" _status_file; fi
   done
 
   divider
@@ -437,11 +430,12 @@ _diff_file() {
 
 cmd_diff() {
   local -a bundles
-  read -ra bundles <<< "$(resolve_bundles "${1:-all}")"
+  local names; names="$(resolve_bundles "${1:-all}")" || { echo "$names"; exit 1; }
+  read -ra bundles <<< "$names"
 
   for bundle in "${bundles[@]}"; do
     pulse "Diff: ${BUNDLE_DESC[$bundle]}  (− repo  + deployed)"
-    walk_bundle "$bundle" _diff_file
+    if [[ "$bundle" == aether ]]; then bash "$AETHER" diff; else walk_bundle "$bundle" _diff_file; fi
     echo
   done
 }
@@ -450,7 +444,8 @@ cmd_diff() {
 
 cmd_reload() {
   local -a bundles
-  read -ra bundles <<< "$(resolve_bundles "${1:-all}")"
+  local names; names="$(resolve_bundles "${1:-all}")" || { echo "$names"; exit 1; }
+  read -ra bundles <<< "$names"
 
   for bundle in "${bundles[@]}"; do
     local reload_cmd="${BUNDLE_RELOAD[$bundle]:-}"

@@ -25,7 +25,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OS_ROOT="${SCRIPT_DIR}/.."
 COLLECTIVE_ROOT="${SCRIPT_DIR}/../.."
-THEME_DIR="${OS_ROOT}/ansible/roles/boot/session_manager/files/sddm-theme"
+THEME_DIR="${OS_ROOT}/../RaBbLE-Aether/themes/sddm"
 CAPTURES_DIR="${COLLECTIVE_ROOT}/RaBbLE-BaBbLE/captures/_inbox"
 QML_CACHE="${HOME}/.cache/sddm-greeter-qt6/qmlcache"
 

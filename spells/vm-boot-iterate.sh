@@ -126,6 +126,12 @@ if $DO_SYNC; then
         -e "ssh $SSH_OPTS" \
         "${REPO_DIR}/ansible/roles/boot/" \
         "${SSH_USER}@${ip}:${GUEST_REPO}/ansible/roles/boot/"
+    # the boot themes are Aether's, cloned beside RaBbLE-OS on the guest
+    # shellcheck disable=SC2086
+    rsync -az --delete \
+        -e "ssh $SSH_OPTS" \
+        "${REPO_DIR}/../RaBbLE-Aether/themes/" \
+        "${SSH_USER}@${ip}:${GUEST_REPO}/../RaBbLE-Aether/themes/"
     success "Boot roles synced."
 fi
 

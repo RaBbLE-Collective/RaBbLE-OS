@@ -2,7 +2,7 @@
 # boot/session_manager/tasks/config.yml
 # System-level session/login configuration (requires become: true).
 # Logind controls hardware events (lid close, power button, suspend).
-# SDDM greeter theme (rabble-aether) is deployed below — pure QML, no assets.
+# SDDM greeter theme (rabble-aether) is Aether's (RaBbLE-Aether/themes/sddm), deployed below.
 
 - name: Create logind drop-in directory
   ansible.builtin.file:
@@ -28,14 +28,11 @@
 # session. The theme is picked up the next time the greeter starts.
 
 - name: Deploy rabble-aether SDDM theme
-  ansible.builtin.copy:
-    src: sddm-theme/
-    dest: /usr/share/sddm/themes/rabble-aether/
-    owner: root
-    group: root
-    directory_mode: "0755"
-    mode: "0644"
+  ansible.builtin.command:
+    argv: [bash, "{{ aether_repo_root }}/themes/install.sh", apply, --system, sddm]
   become: true
+  register: aether_sddm
+  changed_when: "': 0 changed' not in aether_sddm.stdout"
   tags: [boot, sddm, config]
 
 - name: Create SDDM config drop-in directory

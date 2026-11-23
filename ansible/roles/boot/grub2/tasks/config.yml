@@ -54,7 +54,7 @@
 # which is a build-time generator and has no business living in /boot.
 - name: Deploy GRUB theme.txt
   ansible.builtin.template:
-    src: theme.j2
+    src: "{{ aether_repo_root }}/themes/grub/theme.j2"
     dest: /boot/grub2/themes/rabble/theme.txt
     owner: root
     group: root
@@ -65,7 +65,7 @@
 
 - name: Deploy GRUB liminal background (24bpp RGB, GRUB requires <=24bpp)
   ansible.builtin.copy:
-    src: theme/grub-bg.png
+    src: "{{ aether_repo_root }}/themes/grub/grub-bg.png"
     dest: /boot/grub2/themes/rabble/grub-bg.png
     owner: root
     group: root

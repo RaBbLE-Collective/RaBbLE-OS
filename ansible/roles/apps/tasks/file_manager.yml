@@ -10,12 +10,11 @@
 
 - name: file_manager | deploy yazi dotfiles
   ansible.builtin.copy:
-    src: "{{ dotfiles_repo_root }}/config/yazi/{{ item }}"
+    src: "{{ dotfiles_repo_root }}/config/yazi/{{ item }}"   # theme.toml is Aether's (theming tag)
     dest: "{{ ansible_facts['env'].HOME }}/.config/yazi/{{ item }}"
     mode: '0644'
   loop:
     - yazi.toml
-    - theme.toml
     - keymap.toml
     - init.lua
   tags: [apps, filemanager, yazi]
