@@ -9,7 +9,7 @@
 # Palette source: RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Palette.md
 # Slot  Name            Hex      Role
 # 0     black           0a0010   deep void (background)
-# 1     red             d60000   error / urgent
+# 1     red             ff2d4d   error / urgent
 # 2     green           50fa7b   success / git clean
 # 3     yellow          f1fa8c   warning / staged
 # 4     blue            12132a   surface (dark anchor)
@@ -17,7 +17,7 @@
 # 6     cyan            00f5ff   electric cyan — secondary neon
 # 7     white           e8e6f0   primary text
 # 8     bright-black    2a2840   border / dim surface
-# 9     bright-red      d60000   same red (no distinct bright variant)
+# 9     bright-red      ff2d4d   same red (no distinct bright variant)
 # A     bright-green    50fa7b   same green
 # B     bright-yellow   f1fa8c   same yellow
 # C     bright-blue     bf5fff   soft violet (bright blue slot)
@@ -28,7 +28,7 @@
 [ "$TERM" = "linux" ] || return 0
 
 printf '\e]P00a0010'   # black      → deep void
-printf '\e]P1d60000'   # red        → error neon
+printf '\e]P1ff2d4d'   # red        → error neon
 printf '\e]P250fa7b'   # green      → success neon
 printf '\e]P3f1fa8c'   # yellow     → warning neon
 printf '\e]P412132a'   # blue       → surface dark
@@ -36,7 +36,7 @@ printf '\e]P5ff2d9b'   # magenta    → hot magenta (identity)
 printf '\e]P600f5ff'   # cyan       → electric cyan
 printf '\e]P7e8e6f0'   # white      → primary text
 printf '\e]P82a2840'   # brk-black  → border
-printf '\e]P9d60000'   # brk-red    → error (same)
+printf '\e]P9ff2d4d'   # brk-red    → error (same)
 printf '\e]PA50fa7b'   # brk-green  → success (same)
 printf '\e]PBf1fa8c'   # brk-yellow → warning (same)
 printf '\e]PCbf5fff'   # brk-blue   → soft violet

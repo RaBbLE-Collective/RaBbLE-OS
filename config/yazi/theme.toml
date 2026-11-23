@@ -11,7 +11,7 @@ find_keyword  = { fg = "#f1fa8c", bold = true }
 find_position = { fg = "#ff2d9b", italic = true }
 
 marker_copied   = { fg = "#50fa7b", bg = "#50fa7b" }
-marker_cut      = { fg = "#d60000", bg = "#d60000" }
+marker_cut      = { fg = "#ff2d4d", bg = "#ff2d4d" }
 marker_marked   = { fg = "#bf5fff", bg = "#bf5fff" }
 marker_selected = { fg = "#ff2d9b", bg = "#ff2d9b" }
 
@@ -20,7 +20,7 @@ tab_inactive = { fg = "#6b6880", bg = "#12132a" }
 tab_width    = 1
 
 count_copied   = { fg = "#0a0010", bg = "#50fa7b" }
-count_cut      = { fg = "#0a0010", bg = "#d60000" }
+count_cut      = { fg = "#0a0010", bg = "#ff2d4d" }
 count_selected = { fg = "#0a0010", bg = "#ff2d9b" }
 
 border_symbol = "│"
@@ -39,7 +39,7 @@ mode_unset  = { fg = "#0a0010", bg = "#f1fa8c", bold = true }
 
 progress_label  = { fg = "#e8e6f0", bold = true }
 progress_normal = { fg = "#ff2d9b", bg = "#12132a" }
-progress_error  = { fg = "#d60000", bg = "#12132a" }
+progress_error  = { fg = "#ff2d4d", bg = "#12132a" }
 
 permissions_t = { fg = "#6b6880" }
 permissions_r = { fg = "#f1fa8c" }
@@ -93,7 +93,7 @@ rules = [
   { mime = "application/x-7z-compressed",  fg = "#f1fa8c" },
   { mime = "application/x-rar",            fg = "#f1fa8c" },
   # Documents
-  { mime = "application/pdf",              fg = "#d60000" },
+  { mime = "application/pdf",              fg = "#ff2d4d" },
   # Executables
   { mime = "application/x-executable",    fg = "#50fa7b" },
   { mime = "application/x-sharedlib",     fg = "#50fa7b" },
