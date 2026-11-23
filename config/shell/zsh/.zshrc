@@ -83,6 +83,15 @@ export RABBLE_ROOT="${HOME}/RaBbLE-OS"
 [[ -f "${ZDOTDIR:-$HOME/.config/zsh}/colors.zsh" ]] && \
     source "${ZDOTDIR:-$HOME/.config/zsh}/colors.zsh"
 
+# Command line: cyan when the command is found, magenta while it is not (Mark, S358)
+if [[ -n "${RABBLE_HEX_CYAN:-}" ]] && (( ${+ZSH_HIGHLIGHT_STYLES} )); then
+    for _s in command builtin alias suffix-alias global-alias function precommand hashed-command arg0; do
+        ZSH_HIGHLIGHT_STYLES[$_s]="fg=$RABBLE_HEX_CYAN"
+    done
+    ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=$RABBLE_HEX_MAGENTA,bold"
+    unset _s
+fi
+
 # ── Aliases ───────────────────────────────────────────────────────────────────
 [[ -f "${ZDOTDIR:-$HOME/.config/zsh}/aliases.zsh" ]] && \
     source "${ZDOTDIR:-$HOME/.config/zsh}/aliases.zsh"
