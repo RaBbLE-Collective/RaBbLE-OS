@@ -4,7 +4,7 @@
 # Border urgency tiers mirror the Hyprland active border gradient:
 #   low      → cyan  (#00f5ff)  — quiet, informational
 #   normal   → magenta (#ff2d9b) — primary identity color
-#   critical → red   (#ff2d4d)  — urgent, destructive
+#   critical → red   (#ff2d6a)  — urgent, destructive
 
 # ── Layout ────────────────────────────────────────────────────────────────────
 width=360
@@ -55,6 +55,6 @@ default-timeout=5000
 [urgency=critical]
 background-color=#0a0010f0
 text-color=#e8e6f0ff
-border-color=#ff2d4dff
+border-color=#ff2d6aff
 border-size=3
 default-timeout=0

@@ -4,13 +4,13 @@
   "overrides": {
     "claude": "#ff2d9b",
     "claudeShimmer": "#00f5ff",
-    "error": "#ff2d4d",
+    "error": "#ff2d6a",
     "success": "#50fa7b",
     "warning": "#f1fa8c",
     "bash": "#00f5ff",
     "text": "#e8e6f0",
     "permission": "#bf5fff",
     "diffAddedDimmed": "#50fa7b",
-    "diffRemovedDimmed": "#ff2d4d"
+    "diffRemovedDimmed": "#ff2d6a"
   }
 }

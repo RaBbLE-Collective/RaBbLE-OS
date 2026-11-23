@@ -38,7 +38,7 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' use-cache yes
 zstyle ':completion:*' cache-path "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompcache"
 zstyle ':completion:*:descriptions' format ' %F{#bf5fff}── %d ──%f'
-zstyle ':completion:*:warnings' format ' %F{#ff2d4d}no matches%f'
+zstyle ':completion:*:warnings' format ' %F{#ff2d6a}no matches%f'
 zstyle ':completion:*' group-name ''
 
 # ── Key bindings ──────────────────────────────────────────────────────────────

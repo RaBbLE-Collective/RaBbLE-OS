@@ -106,7 +106,7 @@ layout {
         width 2
         active-gradient from="#ff2d9b" to="#00f5ff" angle=45
         inactive-color "#2a2840"
-        urgent-color "#ff2d4d"
+        urgent-color "#ff2d6a"
     }
     // Shadows OFF: a soft shadow is a per-window blurred layer repainted on every swipe frame.
     // Re-enable by replacing `off` with `on` (softness 16 was the tuned value).
