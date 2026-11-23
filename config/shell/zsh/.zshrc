@@ -109,11 +109,11 @@ fi
 # Line 2: [muted]╰─ [magenta]❯   (red on error)
 _rabble_zsh_prompt() {
     local _exit=$?
-    local M=$'%F{198}'   # magenta  #ff2d9b
-    local C=$'%F{51}'    # cyan     #00f5ff
-    local V=$'%F{135}'   # violet   #bf5fff
-    local R=$'%F{160}'   # red
-    local D=$'%F{97}'    # muted
+    local M="%F{${RABBLE_HEX_MAGENTA}}"
+    local C="%F{${RABBLE_HEX_CYAN}}"
+    local V="%F{${RABBLE_HEX_VIOLET}}"
+    local R="%F{${RABBLE_HEX_RED}}"
+    local D="%F{${RABBLE_HEX_MUTED}}"
     local N=$'%f'
     local git_seg=''
     local branch

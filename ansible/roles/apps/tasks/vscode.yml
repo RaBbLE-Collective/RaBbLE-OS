@@ -68,6 +68,14 @@
   become: true
   tags: [apps, vscode]
 
+# The theme file was once all lower case; that copy (old palette) stayed beside the real one
+- name: vscode | remove the old lower-case theme file
+  ansible.builtin.file:
+    path: "{{ rabble_home }}/.vscode-oss/extensions/RaBbLE-Collective.rabble-aether-theme-0.0.1/themes/rabble-aether-color-theme.json"
+    state: absent
+  become: true
+  tags: [apps, vscode]
+
 - name: vscode | find workbench CSS path
   ansible.builtin.find:
     paths: /usr/share/codium/resources/app/out/vs/workbench
