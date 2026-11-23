@@ -88,7 +88,7 @@ if [[ -n "${RABBLE_HEX_CYAN:-}" ]] && (( ${+ZSH_HIGHLIGHT_STYLES} )); then
     for _s in command builtin alias suffix-alias global-alias function precommand hashed-command arg0; do
         ZSH_HIGHLIGHT_STYLES[$_s]="fg=$RABBLE_HEX_CYAN"
     done
-    ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=$RABBLE_HEX_MAGENTA,bold"
+    ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=$RABBLE_HEX_MAGENTA"
     unset _s
 fi
 
