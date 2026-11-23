@@ -1,7 +1,10 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    RaBbLE-OS :: Waybar Stylesheet
    Theme   : Synthwave void
-   Palette : RaBbLE-OS core — grimoire/RaBbLE.md
+   Palette : RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Palette.md
+   Colour  : RaBbLE-Colour-Roles.md. Neutral at rest; magenta is active, by strength (hover 7%, selected 16%);
+             green running, yellow caution, red failed. Agent pills keep their own signals.
+   Shape   : the bar is the edge of the screen, so what is inside it is square (2px); a tooltip is a window (10px)
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ── Palette ─────────────────────────────────────────────────────────────── */
@@ -44,7 +47,7 @@
 /* ── Bar root ────────────────────────────────────────────────────────────── */
 window#waybar {
     background:     rgba(10, 0, 16, 0.85);
-    border-bottom:  1px solid rgba(191, 95, 255, 0.18);
+    border-bottom:  1px solid @surface2;
     color:          @text;
     /* blur handled by Hyprland layerrule */
 }
@@ -73,11 +76,13 @@ window#waybar.empty {
 #temperature,
 #battery,
 #clock,
+#memory,
+#custom-power-profile,
 #tray {
     padding:        2px 10px;
     margin:         3px 1px;
-    border-radius:  8px;
-    background:     rgba(18, 19, 42, 0.6);
+    border-radius:  2px;
+    background:     alpha(@surface, 0.6);
     color:          @text;
 }
 
@@ -92,7 +97,7 @@ window#waybar.empty {
 #workspaces button {
     padding:        2px 8px;
     margin:         0 1px;
-    border-radius:  6px;
+    border-radius:  2px;
     color:          @overlay1;
     background:     transparent;
     font-size:      14px;
@@ -100,13 +105,13 @@ window#waybar.empty {
 }
 
 #workspaces button:hover {
-    background:     rgba(191, 95, 255, 0.12);
-    color:          @violet;
+    background:     alpha(@magenta, 0.07);
+    color:          @text;
 }
 
 #workspaces button.active {
-    background:     rgba(191, 95, 255, 0.20);
-    color:          @violet;
+    background:     alpha(@magenta, 0.16);
+    color:          @magenta;
     font-weight:    700;
 }
 
@@ -151,7 +156,7 @@ window#waybar.empty {
 
 /* ── Network ─────────────────────────────────────────────────────────────── */
 #network {
-    color:          @cyan;
+    color:          @text;
 }
 
 #network.disconnected {
@@ -159,37 +164,37 @@ window#waybar.empty {
 }
 
 #network:hover {
-    background:     rgba(0, 245, 255, 0.12);
+    background:     alpha(@magenta, 0.07);
 }
 
 
 
 /* ── Audio ───────────────────────────────────────────────────────────────── */
 #pulseaudio {
-    color:          @cyan-dim;
+    color:          @text;
 }
 
 #pulseaudio.muted {
-    color:          @overlay0;
+    color:          @muted;
 }
 
 #pulseaudio.microphone {
-    color:          @pink;
+    color:          @text;
 }
 
 #pulseaudio.microphone.source-muted {
-    color:          @overlay0;
+    color:          @muted;
 }
 
 #pulseaudio:hover,
 #pulseaudio.microphone:hover {
-    background:     rgba(0, 245, 255, 0.10);
+    background:     alpha(@magenta, 0.07);
 }
 
 
 /* ── GPU (iGPU load; dGPU badge turns yellow while the dGPU is awake) ────── */
 #custom-gpu {
-    color:          @orange;
+    color:          @text;
 }
 
 #custom-gpu.dgpu-on {
@@ -198,7 +203,7 @@ window#waybar.empty {
 
 /* ── CPU ─────────────────────────────────────────────────────────────────── */
 #cpu {
-    color:          @orange;
+    color:          @text;
 }
 
 #cpu.warning {
@@ -214,7 +219,7 @@ window#waybar.empty {
 
 /* ── Temperature ─────────────────────────────────────────────────────────── */
 #temperature {
-    color:          @cyan-dim;
+    color:          @text;
 }
 
 #temperature.critical {
@@ -226,11 +231,11 @@ window#waybar.empty {
 
 /* ── Battery ─────────────────────────────────────────────────────────────── */
 #battery {
-    color:          @green;
+    color:          @text;
 }
 
 #battery.good {
-    color:          @cyan-dim;
+    color:          @text;
 }
 
 #battery.warning {
@@ -247,19 +252,19 @@ window#waybar.empty {
 }
 
 #battery.full {
-    color:          @green;
+    color:          @text;
 }
 
 
 
 /* ── Clock ───────────────────────────────────────────────────────────────── */
 #clock {
-    color:          @magenta;
+    color:          @text;
     font-weight:    600;
 }
 
 #clock:hover {
-    background:     rgba(255, 45, 120, 0.10);
+    background:     alpha(@magenta, 0.07);
 }
 
 
@@ -274,8 +279,8 @@ window#waybar.empty {
 
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
-    background:     rgba(224, 92, 111, 0.18);
-    border-radius:  6px;
+    background:     alpha(@red, 0.18);
+    border-radius:  2px;
 }
 
 
@@ -286,22 +291,22 @@ window#waybar.empty {
     font-weight:    500;
     padding:        2px 10px;
     margin:         3px 1px;
-    border-radius:  8px;
+    border-radius:  2px;
 }
 
 #custom-llm-claude {
-    color:          @magenta;
-    background:     rgba(255, 45, 120, 0.10);
+    color:          @text;
+    background:     alpha(@surface, 0.6);
 }
 
 #custom-llm-codex {
-    color:          @cyan;
-    background:     rgba(0, 245, 255, 0.10);
+    color:          @text;
+    background:     alpha(@surface, 0.6);
 }
 
 #custom-llm-antigravity {
-    color:          @violet;
-    background:     rgba(191, 95, 255, 0.10);
+    color:          @text;
+    background:     alpha(@surface, 0.6);
 }
 
 /* busy: actively working — cool cyan/violet, fast flicker (~6Hz) layered
@@ -321,8 +326,8 @@ window#waybar.empty {
 }
 
 #custom-llm-claude.llm-idle {
-    color:          @magenta;
-    background:     rgba(255, 45, 120, 0.06);
+    color:          @muted;
+    background:     alpha(@surface, 0.6);
 }
 
 /* needs-input: a tool-permission prompt is waiting on you — flash hard */
@@ -372,12 +377,12 @@ window#waybar.empty {
 
 #custom-llm-codex.llm-idle {
     color:          @muted;
-    background:     rgba(107, 104, 128, 0.06);
+    background:     alpha(@surface, 0.6);
 }
 
 #custom-llm-antigravity.llm-idle {
-    color:          @violet;
-    background:     rgba(191, 95, 255, 0.06);
+    color:          @muted;
+    background:     alpha(@surface, 0.6);
 }
 
 #custom-llm-claude.llm-idle,
@@ -389,15 +394,15 @@ window#waybar.empty {
 }
 
 #custom-llm-claude:hover {
-    background:     rgba(255, 45, 120, 0.20);
+    background:     alpha(@magenta, 0.07);
 }
 
 #custom-llm-codex:hover {
-    background:     rgba(0, 245, 255, 0.20);
+    background:     alpha(@magenta, 0.07);
 }
 
 #custom-llm-antigravity:hover {
-    background:     rgba(191, 95, 255, 0.20);
+    background:     alpha(@magenta, 0.07);
 }
 
 @keyframes pulse {
@@ -442,7 +447,7 @@ window#waybar.empty {
 /* ── Tooltip ─────────────────────────────────────────────────────────────── */
 tooltip {
     background:     @surface;
-    border:         1px solid rgba(191, 95, 255, 0.30);
+    border:         2px solid mix(@surface2, @violet, 0.14);
     border-radius:  10px;
     color:          @text;
     padding:        6px 10px;
@@ -463,12 +468,12 @@ tooltip label {
 }
 #custom-ws1:hover, #custom-ws2:hover, #custom-ws3:hover, #custom-ws4:hover, #custom-ws5:hover,
 #custom-ws6:hover, #custom-ws7:hover, #custom-ws8:hover, #custom-ws9:hover, #custom-ws10:hover {
-    background: rgba(191, 95, 255, 0.12);
-    color: @violet;
+    background: alpha(@magenta, 0.07);
+    color: @text;
 }
 #custom-ws1.active, #custom-ws2.active, #custom-ws3.active, #custom-ws4.active, #custom-ws5.active,
 #custom-ws6.active, #custom-ws7.active, #custom-ws8.active, #custom-ws9.active, #custom-ws10.active {
-    background: rgba(191, 95, 255, 0.20);
-    color: @violet;
+    background: alpha(@magenta, 0.16);
+    color: @magenta;
     font-weight: 700;
 }
