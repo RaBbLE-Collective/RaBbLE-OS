@@ -70,6 +70,7 @@ declare -A BUNDLE_SRC=(
   [waybar]="config/waybar"
   [quickshell]="config/quickshell"
   [kitty]="config/kitty"
+  [fastfetch]="config/fastfetch"
   [fuzzel]="config/fuzzel"
   [zsh]="config/shell/zsh"
   [bash]="config/shell/bash"
@@ -97,6 +98,7 @@ declare -A BUNDLE_DEST=(
   [waybar]="${HOME}/.config/waybar"
   [quickshell]="${HOME}/.config/quickshell"
   [kitty]="${HOME}/.config/kitty"
+  [fastfetch]="${HOME}/.config/fastfetch"
   [fuzzel]="${HOME}/.config/fuzzel"
   [zsh]="${HOME}/.config/zsh"
   [bash]="${HOME}"
@@ -124,6 +126,7 @@ declare -A BUNDLE_DESC=(
   [waybar]="Waybar status bar config + scripts"
   [quickshell]="Quickshell QML bar & launcher"
   [kitty]="Kitty terminal emulator config"
+  [fastfetch]="fastfetch layouts and generated art (spells/palette.py regenerates it)"
   [fuzzel]="Fuzzel launcher config"
   [zsh]="ZSH config (Powerlevel10k + plugins)"
   [bash]="Bash config, aliases, and .zshenv"
@@ -141,7 +144,7 @@ declare -A BUNDLE_DESC=(
   [firefox]="Firefox Aether theme → active profile (chrome/*.css symlinked from RaBbLE-Aether, user.js prefs)"
 )
 
-BUNDLE_ORDER=(hypr niri rabble-shell systemd-user xdg-desktop-portal wallpapers waybar quickshell kitty fuzzel zsh bash mako swayosd swappy claude vscodium kvantum kdeglobals color-schemes qt5ct qt6ct gtk3 firefox)
+BUNDLE_ORDER=(hypr niri rabble-shell systemd-user xdg-desktop-portal wallpapers waybar quickshell kitty fastfetch fuzzel zsh bash mako swayosd swappy claude vscodium kvantum kdeglobals color-schemes qt5ct qt6ct gtk3 firefox)
 
 # Post-apply hooks — run after a bundle's files are deployed.
 # Only set for bundles that need more than a file copy (e.g. patching a config key).
