@@ -83,8 +83,6 @@ declare -A BUNDLE_SRC=(
   [qt5ct]="config/qt5ct"
   [qt6ct]="config/qt6ct"
   [gtk3]="config/gtk-3.0"
-  [gtk4]="config/gtk-4.0"
-  [themes]="config/themes"
   [color-schemes]="config/color-schemes"
   [firefox]="config/firefox"
 )
@@ -112,8 +110,6 @@ declare -A BUNDLE_DEST=(
   [qt5ct]="${HOME}/.config/qt5ct"
   [qt6ct]="${HOME}/.config/qt6ct"
   [gtk3]="${HOME}/.config/gtk-3.0"
-  [gtk4]="${HOME}/.config/gtk-4.0"
-  [themes]="${HOME}/.local/share/themes"
   [color-schemes]="${HOME}/.local/share/color-schemes"
   [firefox]="$(_firefox_profile_dir)"
 )
@@ -141,13 +137,11 @@ declare -A BUNDLE_DESC=(
   [qt5ct]="Qt5 config (kvantum style, Papirus-Dark icons, Exo 2 / Share Tech Mono fonts)"
   [qt6ct]="Qt6 config (kvantum style, Papirus-Dark icons, Exo 2 / Share Tech Mono fonts)"
   [gtk3]="GTK3 user stylesheet — Aether palette overlay (sidebar, selection, scrollbars, menus)"
-  [gtk4]="GTK4 CSS variables — Aether palette (limited effect due to libadwaita sandboxing)"
-  [themes]="GTK installed themes (RaBbLE-Aether) → ~/.local/share/themes"
   [color-schemes]="KDE color scheme .colors file → ~/.local/share/color-schemes (KColorScheme registration)"
   [firefox]="Firefox Aether theme → active profile (chrome/*.css symlinked from RaBbLE-Aether, user.js prefs)"
 )
 
-BUNDLE_ORDER=(hypr niri rabble-shell systemd-user xdg-desktop-portal wallpapers waybar quickshell kitty fuzzel zsh bash mako swayosd swappy claude vscodium kvantum kdeglobals color-schemes qt5ct qt6ct gtk3 gtk4 themes firefox)
+BUNDLE_ORDER=(hypr niri rabble-shell systemd-user xdg-desktop-portal wallpapers waybar quickshell kitty fuzzel zsh bash mako swayosd swappy claude vscodium kvantum kdeglobals color-schemes qt5ct qt6ct gtk3 firefox)
 
 # Post-apply hooks — run after a bundle's files are deployed.
 # Only set for bundles that need more than a file copy (e.g. patching a config key).
@@ -164,7 +158,7 @@ declare -A BUNDLE_RELOAD=(
   [systemd-user]="systemctl --user daemon-reload"
   [xdg-desktop-portal]="systemctl --user restart xdg-desktop-portal"
   [wallpapers]="pkill -x hyprpaper || true; setsid --fork hyprpaper &>/dev/null"
-  [waybar]="pkill -x waybar || true; setsid --fork waybar &>/dev/null"
+  [waybar]="pkill -USR2 -x waybar || echo 'waybar is not running'"   # in place: keeps its own -c (niri and Hyprland use different configs)
   [quickshell]="pkill -x quickshell || true; setsid --fork quickshell &>/dev/null"
   [kitty]="echo 'kitty config live-reloads automatically (ctrl+shift+f5 to force)'"
   [fuzzel]="echo 'fuzzel reads config on each launch — no reload needed'"
