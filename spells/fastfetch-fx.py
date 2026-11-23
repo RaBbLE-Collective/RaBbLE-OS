@@ -23,14 +23,14 @@ Output is deterministic for a given seed: re-running produces an identical
 file, so git stays quiet unless something actually changed.
 
 Rules baked in (do not break):
-  * Colors are RaBbLE palette only (RaBbLE-Palette.md): 51 cyan, 135 violet,
-    205 pink, 197 magenta, 60 muted, 97 bright white.
-  * Color escapes are raw SGR params — 256-color is "38;5;N", never bare "N".
+  * Colors are RaBbLE palette only, read from registry/palette; 97 is bright white.
+  * Color escapes are raw SGR params ("38;2;r;g;b").
   * Effects never overwrite art and never extend the logo's max line width
     (fastfetch sizes the logo column by its widest line).
 """
 
 import argparse
+import json
 import random
 import re
 import sys
@@ -45,9 +45,17 @@ OUT_FILE = CONFIG_DIR / "rabble-portals.txt"
 ESC = "\x1b["
 SGR_RE = re.compile(r"\x1b\[([0-9;]*)m")
 
-# Palette (256-color indexes from RaBbLE-Palette.md mapping)
-CYAN, VIOLET, PINK, MAGENTA = "38;5;51", "38;5;135", "38;5;205", "38;5;197"
-MUTED, BRIGHT = "38;5;60", "97"
+# Palette: data, true colour
+_PAL = json.load(open(Path(__file__).resolve().parents[2] / "RaBbLE-Grimoire/registry/palette/rabble.palette.json"))["colors"]
+
+
+def _sgr(name):
+    h = _PAL[name]["hex"]
+    return "38;2;%d;%d;%d" % tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+
+
+CYAN, VIOLET, PINK, MAGENTA, MUTED = map(_sgr, ("cyan", "violet", "pink", "magenta", "muted"))
+BRIGHT = "97"
 
 # Particle layer: (glyph, color, relative weight). Mostly muted dust,
 # occasional tinted mote, rare violet spark.
@@ -66,7 +74,7 @@ GLOW_OFFSETS = [(-1, -1), (-1, 1), (1, 1), (1, -1)]  # UL, UR, LR, LL
 
 # --------------------------------------------------------------- grid model
 # The art is held as a grid of cells; each cell is (char, color) where color
-# is the SGR param string ("38;5;51", "97", or "" for default/space).
+# is the SGR param string ("38;2;r;g;b", "97", or "" for default/space).
 
 
 def parse(text):

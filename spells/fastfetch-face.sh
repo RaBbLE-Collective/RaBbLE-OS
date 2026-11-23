@@ -14,9 +14,9 @@ aspect=${RABBLE_CELL_ASPECT:-2.3}
 (cd "$tui" && cargo build -q --release --offline -p nebula_glyph --example export)
 exe=$tui/target/release/examples/export
 "$exe" micro "label=RaBbLE-OS" > "$out/rabble-portals.micro.txt"
-python3 - "$exe" "$aspect" "$out" <<'PY'
-import subprocess, sys
-exe, aspect, out = sys.argv[1:]
+python3 - "$exe" "$aspect" "$out" "$here/../RaBbLE-Grimoire/registry/palette/rabble.palette.json" <<'PY'
+import json, subprocess, sys
+exe, aspect, out, palette = sys.argv[1:]
 face = subprocess.run([exe, "38x18", f"aspect={aspect}"], capture_output=True, text=True, check=True).stdout.rstrip("\n").split("\n")
 base = open(f"{out}/rabble-portals.base.txt", encoding="utf-8").read().split("\n")
 import re
@@ -28,7 +28,8 @@ H = ["     ", " ▄▄▄ ", " ▀▀▀ ", "     "]  # the hyphen: a one-cell b
 line = [w + h + o + " " + s for w, h, o, s in zip(word, H, O, S)]
 width = max(len(l) for l in line)
 # palette ramp (RaBbLE-Palette.md): cyan -> violet -> pink -> magenta, truecolor, by column
-ramp = [(0, 245, 255), (191, 95, 255), (255, 121, 198), (255, 45, 155)]
+pal = json.load(open(palette))["colors"]
+ramp = [tuple(int(pal[k]["hex"][i:i + 2], 16) for i in (1, 3, 5)) for k in ("cyan", "violet", "pink", "magenta")]
 def col(x):
     t = x / max(width - 1, 1) * (len(ramp) - 1)
     i = min(int(t), len(ramp) - 2)
