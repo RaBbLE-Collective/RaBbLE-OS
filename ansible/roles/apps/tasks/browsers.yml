@@ -49,21 +49,15 @@
       become: true
       tags: [apps, browsers, firefox]
 
-    - name: firefox | deploy userChrome.css from Aether (browser UI)
+    # userChrome.css and userContent.css import the other two by name; a missing one fails without a word.
+    # Same list as RaBbLE-Aether/themes/manifest, which `dotctl apply aether` installs.
+    - name: firefox | deploy the Aether theme (browser UI and about pages)
       ansible.builtin.copy:
-        src: "{{ aether_repo_root }}/themes/firefox/userChrome.css"
-        dest:  "{{ ff_profile.path }}/chrome/userChrome.css"
+        src: "{{ aether_repo_root }}/themes/firefox/{{ item }}"
+        dest:  "{{ ff_profile.path }}/chrome/{{ item }}"
         mode:  '0644'
         owner: "{{ rabble_user }}"
-      become: true
-      tags: [apps, browsers, firefox]
-
-    - name: firefox | deploy userContent.css from Aether (web content + about:*)
-      ansible.builtin.copy:
-        src: "{{ aether_repo_root }}/themes/firefox/userContent.css"
-        dest:  "{{ ff_profile.path }}/chrome/userContent.css"
-        mode:  '0644'
-        owner: "{{ rabble_user }}"
+      loop: [rabble-palette.css, rabble-tokens.css, userChrome.css, userContent.css]
       become: true
       tags: [apps, browsers, firefox]
 

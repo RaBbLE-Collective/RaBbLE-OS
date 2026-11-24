@@ -1,8 +1,8 @@
 # CONTEXT.md — RaBbLE-OS
 
 ```
-version: v0.0.0.0 (Developer Preview)
-date: 2026-07-04 | status: active
+status: daily driver, Developer Preview | milestone: ../RaBbLE-Grimoire/registry/epochs/current.epoch.yml
+reconciled: 2026-11-24 (S364)
 ```
 
 RaBbLE-OS is the body. The Ansible-driven Fedora substrate that the entity inhabits.
@@ -12,11 +12,13 @@ Every layer — boot chain, compositor, shell, palette — is the entity made ph
 
 | Track | Status | Workspace |
 |---|---|---|
-| Episode I Plot A — Substrate assembly | In progress | `new-horizons` branch |
-| Episode I Plot B — Theme palette coherence | In progress | `new-horizons` branch |
-| fix/proart-nvidia | High entropy | `fix/proart-nvidia` branch |
-| feature/quickshell-port | Ghost — stub tasks only, no manifest entry, no consuming play | `feature/quickshell-port` branch |
-| VM dev workflow — virtualization role + vmctl | In progress | `new-horizons` branch |
+| Genesis: bootstrap and Kickstart paths documented and tested | Open; then Echo 1, an installer | `new-horizons` |
+| Desktop: niri is the session in use, Hyprland the other | Active | `config/niri`, `config/hypr` |
+| Themes | Moved to `RaBbLE-Aether/themes` (S359); this repo runs its installer | `apply-aether.sh`, `dotctl apply aether` |
+| Boot, login, lock | Drawn by NeBuLA (S360); greeter retry fixed in repo, not deployed (S362) | `apply-aether.sh --boot` |
+| VM dev workflow | In use | `RaBbLE-OS-vmctl.sh` |
+
+Waiting on Mark: `../RaBbLE-Grimoire/log/BLOCKERS.md`.
 
 ## Key Entry Points
 
@@ -37,14 +39,9 @@ resolved by this doc pass; both scripts exist in the repo today and both work.
 1. This file — you are here
 2. `AGENT.md` — rules and workspace map
 3. `../RaBbLE-Grimoire/RaBbLE-OS/RaBbLE-OS-AgentGuide.md` — directory map, full navigation table
-4. `../RaBbLE-Grimoire/RaBbLE-OS/RaBbLE-OS-Roadmap.md` — episode map, current phase, blockers
+4. `../RaBbLE-Grimoire/RaBbLE-OS/RaBbLE-OS-Roadmap.md` — current phase, blockers
 5. `../RaBbLE-Grimoire/RaBbLE-OS/fix/RaBbLE-OS-KnownIssues.md` — active bugs before touching anything
 6. For Collective context → `../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Collective.md`
-
-**Note:** all architecture, roadmap, and known-issues docs live in the Grimoire under
-`../RaBbLE-Grimoire/RaBbLE-OS/` — this repo has no in-tree `grimoire/` directory. An earlier
-consolidation moved OS docs into the Grimoire proper; this file previously still pointed at the
-stale in-repo `grimoire/` path.
 
 ## Epoch Detail
 

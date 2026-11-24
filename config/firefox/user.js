@@ -14,6 +14,10 @@ user_pref("ui.systemUsesDarkTheme", 1);
 // Dark content rendering (0=dark, 1=light, -1=auto)
 user_pref("browser.theme.content-theme", 0);
 
+// The void, not Firefox grey, behind a blank tab and a page that has not painted yet (dark pages only).
+// A pref takes only a value, so palette.py keeps it in step.
+user_pref("browser.display.background_color.dark", "#0a0010");
+
 // ── Density ─────────────────────────────────────────────────────────
 // Normal density — tab height controlled by userChrome.css, not FF compact mode
 user_pref("browser.uidensity", 0);
