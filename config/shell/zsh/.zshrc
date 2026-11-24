@@ -120,8 +120,11 @@ _rabble_zsh_prompt() {
     branch=$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null)
     [[ -n "$branch" ]] && git_seg=" ${D}on${N} ${C}${branch}${N}"
     local char_color; (( _exit == 0 )) && char_color="$M" || char_color="$R"
-    PROMPT="${D}╭─${N} ${V}%~${N}${git_seg}
-${D}╰─${N} ${char_color}❯${N} "
+    # The Linux VT font (Terminus) has no rounded corners or ❯: use the light box corners and >.
+    local tl='╭' bl='╰' pc='❯'
+    [[ $TERM == linux ]] && { tl='┌'; bl='└'; pc='>'; }
+    PROMPT="${D}${tl}─${N} ${V}%~${N}${git_seg}
+${D}${bl}─${N} ${char_color}${pc}${N} "
 }
 precmd_functions+=(_rabble_zsh_prompt)
 

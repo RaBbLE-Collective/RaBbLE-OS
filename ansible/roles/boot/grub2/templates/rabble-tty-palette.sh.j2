@@ -25,7 +25,9 @@
 # E     bright-cyan     00f5ff   electric cyan
 # F     bright-white    ffffff   maximum brightness
 
-[ "$TERM" = "linux" ] || return 0
+# RABBLE_TTY=1: run by rabble-console-font.service against /dev/ttyN before any getty (S362), so the login
+# prompt is themed too, not only the shell after login.
+[ "$TERM" = "linux" ] || [ -n "$RABBLE_TTY" ] || return 0
 
 printf '\e]P00a0010'   # black      → deep void
 printf '\e]P1ff2d6a'   # red        → error neon
@@ -45,4 +47,4 @@ printf '\e]PE00f5ff'   # brk-cyan   → electric cyan (same)
 printf '\e]PFffffff'   # brk-white  → full brightness
 
 # Clear the screen so the new palette takes effect cleanly.
-clear
+[ -n "$RABBLE_TTY" ] || clear

@@ -27,6 +27,9 @@
 # self-check, which is exactly the check that is skipping the font today.
 # setfont has no such guard — it unconditionally loads the font via the
 # console font ioctl, which is safe even if a getty already attached.
+# S362: the same loop also paints the Aether palette on each VT (rabble-tty-palette.sh,
+# RABBLE_TTY=1), so the login prompt before any shell is RaBbLE-themed.
+#
 # Loops over tty1-tty6 (Fedora's standard text-VT range) since setfont only
 # touches the one console device it's pointed at.
 
@@ -39,7 +42,7 @@ ConditionPathExists=/etc/vconsole.conf
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/bin/sh -c '. /etc/vconsole.conf; for vt in /dev/tty[1-6]; do [ -e "$vt" ] && setfont "$FONT" -C "$vt"; done; true'
+ExecStart=/bin/sh -c '. /etc/vconsole.conf; for vt in /dev/tty[1-6]; do [ -e "$vt" ] || continue; setfont "$FONT" -C "$vt"; RABBLE_TTY=1 sh /etc/profile.d/rabble-tty-palette.sh >"$vt" 2>/dev/null; done; true'
 
 [Install]
 WantedBy=multi-user.target

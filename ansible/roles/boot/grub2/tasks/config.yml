@@ -126,6 +126,16 @@
   become: true
   tags: [boot, grub, console, tty, palette]
 
+- name: Deploy themed /etc/issue (login prompt banner, S362)
+  ansible.builtin.template:
+    src: issue.j2
+    dest: /etc/issue
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  tags: [boot, grub, console, tty]
+
 # ── TTY font — Plymouth handoff race fix (S207) ─────────────────────────────
 # systemd-vconsole-setup races Plymouth for console ownership and loses on
 # every observed boot ("All allocated virtual consoles are busy, will not
