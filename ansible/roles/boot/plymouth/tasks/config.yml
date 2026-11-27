@@ -25,6 +25,15 @@
   tags: [boot, plymouth, config]
 
 # rsync, not copy: frames that no longer exist must leave, or they ride along in every initramfs
+- name: Deploy rabble-static Plymouth theme, the one that does not move (diagnosis and fallback)
+  ansible.builtin.command:
+    argv: [rsync, -rLc, --delete, "--chmod=D755,F644", "--out-format=%n", "{{ aether_repo_root }}/themes/plymouth-static/", /usr/share/plymouth/themes/rabble-static/]
+  become: true
+  register: plymouth_static_theme
+  changed_when: plymouth_static_theme.stdout | length > 0
+  notify: rebuild initrd
+  tags: [boot, plymouth, config]
+
 - name: Deploy rabble-aether Plymouth theme
   ansible.builtin.command:
     argv: [rsync, -rLc, --delete, "--chmod=D755,F644", "--out-format=%n", "{{ aether_repo_root }}/themes/plymouth/", /usr/share/plymouth/themes/rabble-aether/]
@@ -70,7 +79,7 @@
       #   Reverted to add_drivers; the handoff flash it reintroduces is a known, separate,
       #   minor cosmetic issue, not the login blocker.
       install_items+=" /usr/share/fonts/jetbrains-mono-fonts/JetBrainsMono-Bold.otf /usr/share/fonts/jetbrains-mono-fonts/JetBrainsMono-Regular.otf /usr/share/fonts/rabble-fonts/Orbitron-Variable.ttf "
-      install_items+=" /usr/share/plymouth/themes/rabble-aether/ "
+      install_items+=" /usr/share/plymouth/themes/rabble-aether/ /usr/share/plymouth/themes/rabble-static/ "
       install_items+=" /usr/lib64/plymouth/label-pango.so "
       install_items+=" /usr/bin/fc-match "
       add_drivers+=" amdgpu "
@@ -89,9 +98,10 @@
   become: true
   tags: [boot, plymouth, config]
 
-- name: Set rabble-aether as the default Plymouth theme
-  ansible.builtin.command: plymouth-set-default-theme rabble-aether
-  when: (plymouth_current_theme.stdout | trim) != 'rabble-aether'
+# rabble_plymouth_theme: rabble-aether (animated, default) or rabble-static (nothing moves; set it in group_vars to diagnose a boot stall)
+- name: Set the default Plymouth theme
+  ansible.builtin.command: "plymouth-set-default-theme {{ rabble_plymouth_theme | default('rabble-aether') }}"
+  when: (plymouth_current_theme.stdout | trim) != (rabble_plymouth_theme | default('rabble-aether'))
   become: true
   notify: rebuild initrd
   tags: [boot, plymouth, config]

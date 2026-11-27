@@ -301,6 +301,8 @@ binds {
     Mod+Period { expel-window-from-column; }
 
     // Resize: no submaps in niri, so Mod+R cycles preset widths and Mod+-/= nudge
+    // Mouse (built in, no bind needed): Mod+right-drag resizes (double-click a left/right edge = full width,
+    // top/bottom edge = auto height); Mod+left-drag moves. niri has no hover-on-border drag with prefer-no-csd.
     Mod+R hotkey-overlay-title="Cycle column width 1/3 · 1/2 · 2/3" { switch-preset-column-width; }
     Mod+Shift+R { switch-preset-window-height; }
     Mod+Minus { set-column-width "-10%"; }
