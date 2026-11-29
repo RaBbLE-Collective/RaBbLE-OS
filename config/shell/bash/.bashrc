@@ -53,12 +53,12 @@ export RABBLE_ROOT="${HOME}/RaBbLE-OS"
 # Line 2: [muted]╰─ [magenta]❯   (red on error)
 _rabble_prompt() {
     local _exit=$?
-    local M='\[\e[38;5;198m\]'    # magenta  #ff2d78
-    local C='\[\e[38;5;51m\]'     # cyan     #00f5ff
-    local V='\[\e[38;5;135m\]'    # violet   #bf5fff
-    local G='\[\e[38;5;84m\]'     # green    #50fa7b
-    local R='\[\e[38;5;160m\]'    # red
-    local D='\[\e[38;5;97m\]'     # muted/dim
+    local M='\[\e[38;2;'"${RABBLE_RGB_MAGENTA}"'m\]'
+    local C='\[\e[38;2;'"${RABBLE_RGB_CYAN}"'m\]'
+    local V='\[\e[38;2;'"${RABBLE_RGB_VIOLET}"'m\]'
+    local G='\[\e[38;2;'"${RABBLE_RGB_GREEN}"'m\]'
+    local R='\[\e[38;2;'"${RABBLE_RGB_RED}"'m\]'
+    local D='\[\e[38;2;'"${RABBLE_RGB_MUTED}"'m\]'
     local N='\[\e[0m\]'
 
     local branch

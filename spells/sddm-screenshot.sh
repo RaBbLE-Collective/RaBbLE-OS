@@ -15,7 +15,7 @@
 #   bash spells/sddm-screenshot.sh --no-cache    # skip cache clear (rarely needed)
 #   bash spells/sddm-screenshot.sh --out /tmp/test.png
 #
-# Output lands in: RaBbLE-BaBbLE/captures/_inbox/sddm-YYYYMMDD-HHMMSS.png
+# Output lands in: RaBbLE-BaBbLE/intake/captures/_inbox/sddm-YYYYMMDD-HHMMSS.png
 #
 # spark ~ os/sddm >> one-command greeter screenshot spell
 # =============================================================================
@@ -25,8 +25,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OS_ROOT="${SCRIPT_DIR}/.."
 COLLECTIVE_ROOT="${SCRIPT_DIR}/../.."
-THEME_DIR="${OS_ROOT}/ansible/roles/boot/session_manager/files/sddm-theme"
-CAPTURES_DIR="${COLLECTIVE_ROOT}/RaBbLE-BaBbLE/captures/_inbox"
+THEME_DIR="${OS_ROOT}/../RaBbLE-Aether/themes/sddm"
+CAPTURES_DIR="${COLLECTIVE_ROOT}/RaBbLE-BaBbLE/intake/captures/_inbox"
 QML_CACHE="${HOME}/.cache/sddm-greeter-qt6/qmlcache"
 
 DELAY=3

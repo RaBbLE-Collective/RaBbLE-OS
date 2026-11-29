@@ -22,7 +22,7 @@ local browser = "firefox"
 
 local files = "dolphin"
 
-local lock = "hyprlock"
+local lock = "~/.config/rabble-shell/bin/rabble-lock"
 
 -- ── Session ───────────────────────────────────────────────────────────────────
 
@@ -30,7 +30,7 @@ hl.bind(mod .. " + " .. "SHIFT" .. " + " .. "Q", hl.dsp.window.close())
 
 hl.bind(mod .. " + " .. "SHIFT" .. " + " .. "E", hl.dsp.exit())
 
-hl.bind(mod .. " + " .. "L", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mod .. " + " .. "L", hl.dsp.exec_cmd(lock))
 
 hl.bind(mod .. " + " .. "F1", hl.dsp.exec_cmd("~/.config/hypr/scripts/help.sh"))
 
@@ -113,9 +113,9 @@ hl.bind(mod .. " + " .. "T", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle-spli
 
 -- Toggle layout: dwindle ↔ master (Super+O — "O" for orientation)
 
-hl.bind(mod .. " + " .. "O", hl.dsp.exec_cmd("hyprctl keyword general:layout master"))
+hl.bind(mod .. " + " .. "O", function() hl.config({ general = { layout = "master" } }) end)  -- hyprctl keyword is dead under the Lua config provider
 
-hl.bind(mod .. " + " .. "SHIFT" .. " + " .. "O", hl.dsp.exec_cmd("hyprctl keyword general:layout dwindle"))
+hl.bind(mod .. " + " .. "SHIFT" .. " + " .. "O", function() hl.config({ general = { layout = "dwindle" } }) end)
 
 -- Master layout helpers (useful when toggled into master mode)
 

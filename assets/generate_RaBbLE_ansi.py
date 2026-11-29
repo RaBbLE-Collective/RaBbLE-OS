@@ -14,8 +14,8 @@ Tuning knobs:
 """
 import math
 
-MAGENTA = "\033[38;5;197m"
-CYAN    = "\033[38;5;51m"
+MAGENTA = "\033[38;2;255;45;155m"
+CYAN    = "\033[38;2;0;245;255m"
 WHITE   = "\033[97m"
 RESET   = "\033[0m"
 

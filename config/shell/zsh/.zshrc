@@ -38,7 +38,7 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' use-cache yes
 zstyle ':completion:*' cache-path "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompcache"
 zstyle ':completion:*:descriptions' format ' %F{#bf5fff}── %d ──%f'
-zstyle ':completion:*:warnings' format ' %F{#e05c6f}no matches%f'
+zstyle ':completion:*:warnings' format ' %F{#ff2d6a}no matches%f'
 zstyle ':completion:*' group-name ''
 
 # ── Key bindings ──────────────────────────────────────────────────────────────
@@ -83,6 +83,15 @@ export RABBLE_ROOT="${HOME}/RaBbLE-OS"
 [[ -f "${ZDOTDIR:-$HOME/.config/zsh}/colors.zsh" ]] && \
     source "${ZDOTDIR:-$HOME/.config/zsh}/colors.zsh"
 
+# Command line: cyan when the command is found, magenta while it is not (Mark, S358)
+if [[ -n "${RABBLE_HEX_CYAN:-}" ]] && (( ${+ZSH_HIGHLIGHT_STYLES} )); then
+    for _s in command builtin alias suffix-alias global-alias function precommand hashed-command arg0; do
+        ZSH_HIGHLIGHT_STYLES[$_s]="fg=$RABBLE_HEX_CYAN"
+    done
+    ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=$RABBLE_HEX_MAGENTA"
+    unset _s
+fi
+
 # ── Aliases ───────────────────────────────────────────────────────────────────
 [[ -f "${ZDOTDIR:-$HOME/.config/zsh}/aliases.zsh" ]] && \
     source "${ZDOTDIR:-$HOME/.config/zsh}/aliases.zsh"
@@ -100,19 +109,22 @@ export RABBLE_ROOT="${HOME}/RaBbLE-OS"
 # Line 2: [muted]╰─ [magenta]❯   (red on error)
 _rabble_zsh_prompt() {
     local _exit=$?
-    local M=$'%F{198}'   # magenta  #ff2d78
-    local C=$'%F{51}'    # cyan     #00f5ff
-    local V=$'%F{135}'   # violet   #bf5fff
-    local R=$'%F{160}'   # red
-    local D=$'%F{97}'    # muted
+    local M="%F{${RABBLE_HEX_MAGENTA}}"
+    local C="%F{${RABBLE_HEX_CYAN}}"
+    local V="%F{${RABBLE_HEX_VIOLET}}"
+    local R="%F{${RABBLE_HEX_RED}}"
+    local D="%F{${RABBLE_HEX_MUTED}}"
     local N=$'%f'
     local git_seg=''
     local branch
     branch=$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null)
     [[ -n "$branch" ]] && git_seg=" ${D}on${N} ${C}${branch}${N}"
     local char_color; (( _exit == 0 )) && char_color="$M" || char_color="$R"
-    PROMPT="${D}╭─${N} ${V}%~${N}${git_seg}
-${D}╰─${N} ${char_color}❯${N} "
+    # The Linux VT font (Terminus) has no rounded corners or ❯: use the light box corners and >.
+    local tl='╭' bl='╰' pc='❯'
+    [[ $TERM == linux ]] && { tl='┌'; bl='└'; pc='>'; }
+    PROMPT="${D}${tl}─${N} ${V}%~${N}${git_seg}
+${D}${bl}─${N} ${char_color}${pc}${N} "
 }
 precmd_functions+=(_rabble_zsh_prompt)
 

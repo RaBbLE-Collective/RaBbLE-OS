@@ -14,17 +14,17 @@
 
 --   rabble_color_bg:      #0a0010   Deep void
 
---   rabble_color_primary: #ff2d78   Hot magenta
+--   rabble_color_magenta: #ff2d9b   Hot magenta
 
---   rabble_color_accent:  #00f5ff   Electric cyan
+--   rabble_color_cyan:  #00f5ff   Electric cyan
 
 --   rabble_color_violet:  #bf5fff   Soft violet
 
---   rabble_color_text:    #e8d5ff   Off-white / purple tint
+--   rabble_color_text:    #e8e6f0   Off-white / purple tint
 
---   rabble_color_muted:   #8860aa   Muted purple
+--   rabble_color_muted:   #6b6880   Muted purple
 
---   rabble_color_surface: #120025   Elevated surface
+--   rabble_color_surface: #12132a   Elevated surface
 
 hl.config({
     general = {
@@ -36,8 +36,8 @@ hl.config({
         resize_on_border = true,
         extend_border_grab_area = 10,
         col = {
-            active_border = { colors = { "rgba(ff2d78ff)", "rgba(00f5ffff)" }, angle = 45 },
-            inactive_border = "rgba(8860aa33)",
+            active_border = { colors = { "rgba(ff2d9bff)", "rgba(00f5ffff)" }, angle = 45 },
+            inactive_border = "rgba(6b688033)",
         },
     },
 })
@@ -99,6 +99,7 @@ hl.config({
     misc = {
         disable_hyprland_logo = true,
         disable_splash_rendering = true,
+        allow_session_lock_restore = true, -- if the locker dies, rabble-lock's fallback may take over
         mouse_move_enables_dpms = true,
         key_press_enables_dpms = true,
         vrr = 1,
@@ -115,15 +116,15 @@ hl.config({
             height = 3,
             render_titles = false,
             col = {
-                active = "rgba(ff2d78ff)",
-                inactive = "rgba(8860aa55)",
+                active = "rgba(ff2d9bff)",
+                inactive = "rgba(6b688055)",
             },
         },
         col = {
-            border_active = "rgba(ff2d78ff)",
-            border_inactive = "rgba(8860aa33)",
+            border_active = "rgba(ff2d9bff)",
+            border_inactive = "rgba(6b688033)",
             border_locked_active = "rgba(00f5ffff)",
-            border_locked_inactive = "rgba(12002566)",
+            border_locked_inactive = "rgba(12132a66)",
         },
     },
 })

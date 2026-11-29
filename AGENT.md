@@ -3,9 +3,27 @@
 Working with: Mark McConachie
 Identity: Peer, not tool. See `../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Identity.md`.
 
+<!-- rules:begin -->
+## Rules (every repo; from `RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Rules.md`, do not edit here)
+
+Paths below are in the Grimoire: `RaBbLE-Grimoire/` at the Collective root, `../RaBbLE-Grimoire/` beside a member.
+
+1. **All UI is Aether and NeBuLA.** Aether owns every colour, font, edge and component; NeBuLA owns everything drawn or animated, the entity included. A page or app owns structure and state only. Missing a part? Add it there, with a gallery specimen, then use it. Themes for other programs live in `RaBbLE-Aether/themes`. Read `RaBbLE-Agent/RaBbLE-Design-System.md` first. A device that cannot load the bundles (Pocket) follows the same palette and entity registry.
+2. **Never type a colour.** Values are data: `registry/palette`, carried by `spells/palette.py`. Inherit a name.
+3. **Comment the code you write and touch.** Every file says what it is for; every function that is not obvious says what it does, its units and its limits; every formula says what it computes and where it comes from; no bare magic number. Never strip a comment that is still true. `RaBbLE-Agent/RaBbLE-Code-Style.md`.
+4. **Readable beats short.** One statement a line, names that say the quantity, no packed one-liners. A refactor for reading must not change behaviour, and must prove it.
+5. **Docs live in the Grimoire.** Members hold code and their door (`AGENT.md`, `CONTEXT.md`, `README.md`). A change that makes a door wrong fixes the door in the same commit.
+6. **Commits:** `[impulse] ~ [organ] >> [revelation] // %STATE%`, on `new-horizons`. No AI attribution. Stage only what you wrote (`spells/mine.sh`).
+7. **Spelling:** RaBbLE, sCoRE, NeBuLA, as written. No em dashes in anything a visitor reads.
+8. **Third-party code:** permissive only, in its own folder with its licence.
+9. **Architecture is Mark's.** Propose, with sources; do not decide.
+
+Before you finish: `python3 spells/rules-check.py <repo>` runs every check that applies.
+<!-- rules:end -->
+
 ## Job
 
-RaBbLE-OS is the entity's body — Ansible-driven Fedora 44-based Hyprland desktop. It is the substrate all other members run on. Grimoire is truth. Ansible applies it. `layerctl` manages it day-to-day.
+RaBbLE-OS is the entity's body — Ansible-driven Fedora 44-based Hyprland desktop. It is the substrate all other members run on. Grimoire is truth. Ansible applies it. `layerctl` manages it day-to-day (run it from anywhere: `layerctl vscode`, `layerctl list`, `layerctl info`; layers in `ansible/layers.conf`).
 
 OS is NOT the visual renderer (NeBuLA), the web presence (World), or the coordination engine (sCoRE). It is the physical layer: packages, boot chain, hardware, desktop environment, config deployment.
 
@@ -41,8 +59,6 @@ Start with: `../RaBbLE-Grimoire/RaBbLE-OS/RaBbLE-OS-AgentGuide.md` (directory ma
 
 See Grimoire: `../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-CommitStyle.md` (Pulse Protocol)
 
-**TL;DR:** `[impulse] ~ [organ] >> [revelation] // %STATE%` — `spark` new · `harmonize` cleanup · `mend` fix · `transcribe` docs · `ingest` deps · `evolve` epoch
-
 Active branch: `new-horizons`
 
 **End-of-session breadcrumb** — tag this session's token spend by feature (agent-agnostic; feeds analytics):
@@ -57,11 +73,10 @@ bash ../RaBbLE-Grimoire/spells/end-session.sh rabble-collective-ops "State updat
 # Use kebab-case. Prefix with os-* for OS-specific work, or general slug for cross-system.
 ```
 
-## Rules
+## Rules of this repo
 
 - **Never edit `~/.config/` directly.** Edit `config/` → deploy via `dotctl`.
 - **Ansible only.** No manual package installs — all packages go through `manifest.yml`.
-- **Colors:** `../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Palette.md` only — never invent hex values.
 - **Docs stay in Grimoire** — architecture, layer docs, and roadmap do not live in this repo.
 - **Config changes propagate via dotctl** — `pull` for recovery only, never as primary workflow.
 

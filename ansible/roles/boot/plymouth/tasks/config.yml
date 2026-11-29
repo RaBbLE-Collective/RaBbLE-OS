@@ -1,9 +1,7 @@
 ---
 # boot/plymouth/tasks/config.yml
-# Deploys the rabble-aether boot splash — a frame-player port of the canonical
-# RaBbLE-Boot.html animation. Entity frames are pre-captured into
-# files/rabble-aether/frames/ by files/rabble-aether/build-assets.sh; Ansible
-# only deploys what is committed — it never runs the capture.
+# Deploys the rabble-aether boot splash. Every picture in it is drawn by NeBuLA and Aether through
+# RaBbLE-Aether/themes/boot/build.mjs (spell: boot-art.sh); Ansible deploys what is committed and never draws.
 
 - name: Create rabble system fonts directory
   ansible.builtin.file:
@@ -17,7 +15,7 @@
 
 - name: Install Orbitron variable font
   ansible.builtin.copy:
-    src: rabble-aether/fonts/Orbitron-Variable.ttf
+    src: "{{ aether_repo_root }}/themes/fonts/Orbitron-Variable.ttf"
     dest: /usr/share/fonts/rabble-fonts/Orbitron-Variable.ttf
     owner: root
     group: root
@@ -26,15 +24,22 @@
   notify: [rebuild font cache, rebuild initrd]
   tags: [boot, plymouth, config]
 
-- name: Deploy rabble-aether Plymouth theme
-  ansible.builtin.copy:
-    src: rabble-aether/
-    dest: /usr/share/plymouth/themes/rabble-aether/
-    owner: root
-    group: root
-    directory_mode: "0755"
-    mode: "0644"
+# rsync, not copy: frames that no longer exist must leave, or they ride along in every initramfs
+- name: Deploy rabble-static Plymouth theme, the one that does not move (diagnosis and fallback)
+  ansible.builtin.command:
+    argv: [rsync, -rLc, --delete, "--chmod=D755,F644", "--out-format=%n", "{{ aether_repo_root }}/themes/plymouth-static/", /usr/share/plymouth/themes/rabble-static/]
   become: true
+  register: plymouth_static_theme
+  changed_when: plymouth_static_theme.stdout | length > 0
+  notify: rebuild initrd
+  tags: [boot, plymouth, config]
+
+- name: Deploy rabble-aether Plymouth theme
+  ansible.builtin.command:
+    argv: [rsync, -rLc, --delete, "--chmod=D755,F644", "--out-format=%n", "{{ aether_repo_root }}/themes/plymouth/", /usr/share/plymouth/themes/rabble-aether/]
+  become: true
+  register: plymouth_theme
+  changed_when: plymouth_theme.stdout | length > 0
   notify: rebuild initrd
   tags: [boot, plymouth, config]
 
@@ -74,7 +79,7 @@
       #   Reverted to add_drivers; the handoff flash it reintroduces is a known, separate,
       #   minor cosmetic issue, not the login blocker.
       install_items+=" /usr/share/fonts/jetbrains-mono-fonts/JetBrainsMono-Bold.otf /usr/share/fonts/jetbrains-mono-fonts/JetBrainsMono-Regular.otf /usr/share/fonts/rabble-fonts/Orbitron-Variable.ttf "
-      install_items+=" /usr/share/plymouth/themes/rabble-aether/ "
+      install_items+=" /usr/share/plymouth/themes/rabble-aether/ /usr/share/plymouth/themes/rabble-static/ "
       install_items+=" /usr/lib64/plymouth/label-pango.so "
       install_items+=" /usr/bin/fc-match "
       add_drivers+=" amdgpu "
@@ -93,9 +98,10 @@
   become: true
   tags: [boot, plymouth, config]
 
-- name: Set rabble-aether as the default Plymouth theme
-  ansible.builtin.command: plymouth-set-default-theme rabble-aether
-  when: (plymouth_current_theme.stdout | trim) != 'rabble-aether'
+# rabble_plymouth_theme: rabble-aether (animated, default) or rabble-static (nothing moves; set it in group_vars to diagnose a boot stall)
+- name: Set the default Plymouth theme
+  ansible.builtin.command: "plymouth-set-default-theme {{ rabble_plymouth_theme | default('rabble-aether') }}"
+  when: (plymouth_current_theme.stdout | trim) != (rabble_plymouth_theme | default('rabble-aether'))
   become: true
   notify: rebuild initrd
   tags: [boot, plymouth, config]

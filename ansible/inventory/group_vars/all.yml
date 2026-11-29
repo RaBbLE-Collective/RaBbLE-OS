@@ -17,15 +17,23 @@ rabble_config_home:  "{{ rabble_home }}/.config"
 dotfiles_repo_root:  "{{ rabble_repo_root }}"
 aether_repo_root:    "{{ rabble_repo_root | dirname }}/RaBbLE-Aether"
 
-# ── Theme palette — synthwave ─────────────────────────────────────────────────
-rabble_color_bg:      "#0a0010"   # Deep void
-rabble_color_primary: "#ff2d78"   # Hot magenta — borders, highlights, prompt
-rabble_color_accent:  "#00f5ff"   # Electric cyan — git, status, secondary accents
-rabble_color_violet:  "#bf5fff"   # Soft violet — decorative, tertiary accents
-rabble_color_pink:    "#f7a8d4"   # Soft pink — untracked files, magenta-adjacent
-rabble_color_text:    "#e8d5ff"   # Off-white with purple tint — primary text
-rabble_color_muted:   "#8860aa"   # Muted purple — secondary/dim text
-rabble_color_surface: "#120025"   # Elevated surface — input fields, cards
+# ── Theme palette ─────────────────────────────────────────────────────────────
+# From RaBbLE-Grimoire/registry/palette (spells/palette.py keeps it in step)
+rabble_palette:
+  magenta:  "#ff2d9b"
+  cyan:     "#00f5ff"
+  violet:   "#bf5fff"
+  pink:     "#ff79c6"
+  bg:       "#0a0010"
+  surface:  "#12132a"
+  raised:   "#1a1b2e"
+  border:   "#2a2840"
+  text:     "#e8e6f0"
+  muted:    "#6b6880"
+  dimmer:   "#3d3860"
+  red:      "#ff2d6a"
+  green:    "#50fa7b"
+  yellow:   "#f1fa8c"
 
 # ── OS Identity ───────────────────────────────────────────────────────────────
 # Controls /etc/os-release — what GRUB entries, fastfetch, hostnamectl show.

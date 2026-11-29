@@ -27,7 +27,7 @@ set -euo pipefail
 
 THEME="rabble-aether"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ANSIBLE_SRC="${SCRIPT_DIR}/../ansible/roles/boot/plymouth/files/${THEME}"
+ANSIBLE_SRC="${SCRIPT_DIR}/../../RaBbLE-Aether/themes/plymouth"
 DEPLOY_DIR="/usr/share/plymouth/themes/${THEME}"
 DURATION=20
 SYNC=1

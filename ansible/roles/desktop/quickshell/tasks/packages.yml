@@ -1,6 +1,10 @@
 ---
-# desktop/quickshell/tasks/packages.yml — STUB
-- name: quickshell packages — stub
-  ansible.builtin.debug:
-    msg: "spark ~ desktop/quickshell >> packages stub, no-op // %DORMANT%"
+# desktop/quickshell/tasks/packages.yml: Quickshell, for the lock screen (RaBbLE-Aether/themes/lock, config/rabble-shell/bin/rabble-lock).
+# From Fedora itself, not the Hyprland COPR's git build: the lock was tested on this one.
+- name: Install Quickshell
+  ansible.builtin.dnf:
+    name: quickshell
+    state: present
+    disablerepo: "copr:*"
+  become: true
   tags: [desktop, quickshell, packages]

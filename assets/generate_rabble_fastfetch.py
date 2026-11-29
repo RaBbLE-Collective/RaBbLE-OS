@@ -18,12 +18,12 @@ import math, re, sys
 import pyfiglet
 
 # ── Palette (RaBbLE Synthwave Outrun) ─────────────────────────────────
-CY = "\033[38;5;51m"    # Electric Cyan    #00f5ff
-MG = "\033[38;5;197m"   # Hot Magenta      #ff2d78
-VT = "\033[38;5;135m"   # Soft Violet      #bf5fff
-PK = "\033[38;5;205m"   # Outrun Pink      #ff79c6
+CY = "\033[38;2;0;245;255m"    # Electric Cyan    #00f5ff
+MG = "\033[38;2;255;45;155m"   # Hot Magenta      #ff2d9b
+VT = "\033[38;2;191;95;255m"   # Soft Violet      #bf5fff
+PK = "\033[38;2;255;121;198m"   # Outrun Pink      #ff79c6
 WH = "\033[97m"          # Bright White
-DM = "\033[38;5;60m"    # Muted/Dim        #2a2840
+DM = "\033[38;2;107;104;128m"    # Muted
 RS = "\033[0m"           # Reset
 
 # ── Portal canvas ─────────────────────────────────────────────────────
