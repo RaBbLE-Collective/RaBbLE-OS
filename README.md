@@ -1,8 +1,15 @@
-# RaBbLE-OS
+<h1 align="center">RaBbLE-OS</h1>
 
-A Fedora 44 setup that turns a fresh install into the RaBbLE desktop: Hyprland (niri and GNOME are also configured), the RaBbLE theme, boot and login screens, and the tools for the rest of the Collective. Built with Ansible, so every package and config file comes from this repo.
+<p align="center">A Fedora 44 setup that becomes the RaBbLE desktop</p>
 
-**Developer Preview.** It targets generic x86_64 PCs and is the author's daily driver, but it is not hardened. Read [Known Rough Edges](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-KnownRoughEdges.md) first, including how to recover from a broken boot.
+<p align="center"><code>spark ~ os >> a fresh install, then the whole desktop // %DESKTOP%</code></p>
+
+I turn a fresh install into the RaBbLE desktop.
+
+Hyprland (niri and GNOME are also configured), the RaBbLE theme, boot and login screens, and the tools for the rest of the Collective. I am built with Ansible, so every package and config file comes from this repo.
+
+> [!NOTE]
+> **Developer Preview.** I target generic x86_64 PCs and I am the author's daily driver, but I am not hardened. Read [Known Rough Edges](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-KnownRoughEdges.md) first, including how to recover from a broken boot.
 
 ## Quickstart
 
