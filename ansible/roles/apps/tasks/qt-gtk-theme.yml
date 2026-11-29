@@ -1,0 +1,96 @@
+---
+# apps/tasks/qt-gtk-theme.yml: Aether on GTK, Qt, KDE and the desktop programs, plus the settings that select it.
+# Every theme file is Aether's; RaBbLE-Aether/themes/install.sh (one list: themes/manifest) puts it in place. `dotctl apply aether`
+# runs the same installer. There is no second copy here: one used to overwrite the maintained one on every run (S116 to S201).
+# To re-sync: bash RaBbLE-OS-layerctl.sh apply apps --tags theming
+# Packages are in manifest.yml: kvantum, kvantum-qt5, qt5ct, qt6ct, papirus-icon-theme, papirus-folders, nwg-look
+
+- name: qt-gtk-theme | install the Aether theme for the user
+  ansible.builtin.command:
+    argv: [bash, "{{ aether_repo_root }}/themes/install.sh", apply]
+  become: true
+  become_user: "{{ rabble_user }}"
+  environment:
+    HOME: "{{ rabble_home }}"
+  register: aether_install
+  changed_when: "': 0 changed' not in aether_install.stdout"
+  tags: [apps, theming, gtk, qt, kvantum]
+
+# ── Icons — papirus-folders from GitHub + magenta tint ────────────────────────
+# papirus-folders is a bash script — not in Fedora repos — installed from GitHub.
+
+- name: qt-gtk-theme | install papirus-folders script from GitHub
+  ansible.builtin.get_url:
+    url: "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-folders/master/papirus-folders"
+    dest: /usr/local/bin/papirus-folders
+    mode: '0755'
+    force: false
+  become: true
+  tags: [apps, theming, icons]
+
+- name: qt-gtk-theme | tint Papirus-Dark folders magenta
+  # it writes to /usr/share/icons, and calls sudo by itself (no terminal here) when it is not root
+  ansible.builtin.command: papirus-folders --color magenta --theme Papirus-Dark
+  become: true
+  changed_when: false
+  tags: [apps, theming, icons]
+
+# ── Apply GTK theme via gsettings (dconf) ─────────────────────────────────────
+# Needed for apps that read org.gnome.desktop.interface instead of settings.ini.
+# Runs as the user — become: false, DBUS_SESSION_BUS_ADDRESS must be set.
+# The uid is looked up by name: facts gathered as root report user_uid 0.
+
+- name: qt-gtk-theme | apply GTK theme via gsettings
+  ansible.builtin.command: >
+    gsettings set org.gnome.desktop.interface gtk-theme 'RaBbLE-Aether'
+  become: false
+  changed_when: false
+  environment:
+    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ lookup('pipe', 'id -u ' ~ rabble_user) }}/bus"
+  tags: [apps, theming, gtk]
+
+- name: qt-gtk-theme | apply icon theme via gsettings
+  ansible.builtin.command: >
+    gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
+  become: false
+  changed_when: false
+  environment:
+    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ lookup('pipe', 'id -u ' ~ rabble_user) }}/bus"
+  tags: [apps, theming, gtk]
+
+# Bibata is a manual download (manifest.yml): do not select a cursor that is not there
+- name: qt-gtk-theme | look for the Bibata cursor
+  ansible.builtin.stat:
+    path: "{{ item }}/Bibata-Modern-Classic"
+  loop: ["{{ rabble_home }}/.local/share/icons", "/usr/share/icons"]
+  register: bibata
+  become: false
+  tags: [apps, theming, gtk]
+
+- name: qt-gtk-theme | apply cursor theme via gsettings
+  ansible.builtin.command: >
+    gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Classic'
+  when: bibata.results | selectattr('stat.exists') | list | length > 0
+  become: false
+  changed_when: false
+  environment:
+    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ lookup('pipe', 'id -u ' ~ rabble_user) }}/bus"
+  tags: [apps, theming, gtk]
+
+- name: qt-gtk-theme | apply font via gsettings
+  ansible.builtin.command: >
+    gsettings set org.gnome.desktop.interface font-name 'Exo 2 10'
+  become: false
+  changed_when: false
+  environment:
+    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ lookup('pipe', 'id -u ' ~ rabble_user) }}/bus"
+  tags: [apps, theming, gtk]
+
+- name: qt-gtk-theme | prefer dark theme via gsettings
+  ansible.builtin.command: >
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+  become: false
+  changed_when: false
+  environment:
+    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ lookup('pipe', 'id -u ' ~ rabble_user) }}/bus"
+  tags: [apps, theming, gtk]

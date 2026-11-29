@@ -1,0 +1,12 @@
+---
+# boot/grub2/tasks/packages.yml
+
+- name: Install GRUB + console font packages
+  ansible.builtin.dnf:
+    name:
+      - grub2-tools             # grub2-mkfont — generates .pf2 from TTF for GRUB theme
+      - terminus-fonts          # HiDPI TTY font (ter-v32b for 4K, ter-v22b for 1080p)
+      - jetbrains-mono-fonts    # source of the GRUB console font (box drawing); the menu font is Aether's own
+    state: present
+  become: true
+  tags: [boot, grub, packages]

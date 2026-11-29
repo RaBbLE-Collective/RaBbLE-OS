@@ -1,0 +1,164 @@
+---
+# boot/grub2/tasks/config.yml
+
+# ── GRUB default config ────────────────────────────────────────────────────────
+
+- name: Deploy /etc/default/grub
+  ansible.builtin.template:
+    src: grub.j2
+    dest: /etc/default/grub
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  notify: rebuild grub config
+  tags: [boot, grub, config]
+
+- name: Re-label existing BLS entries with RaBbLE-OS identity
+  # kernel-install only stamps new kernels from /etc/os-release; existing
+  # entries keep whatever title was baked in at install time.
+  ansible.builtin.shell: |
+    changed=0
+    for entry in /boot/loader/entries/*.conf; do
+      [ -f "$entry" ] || continue
+      ver=$(awk '/^version /{print $2; exit}' "$entry")
+      # Strip the ".fcNN.arch" dist suffix: boot entries must not name the Fedora base.
+      ver="${ver%%.fc[0-9]*}"
+      new_title="{{ rabble_os_name }} - {{ rabble_epoch_name }}${ver:+ (${ver})}"
+      if ! grep -qF "title ${new_title}" "$entry"; then
+        sed -i "s|^title .*|title ${new_title}|" "$entry"
+        changed=1
+      fi
+    done
+    exit $changed
+  become: true
+  register: bls_relabel
+  changed_when: bls_relabel.rc == 1
+  failed_when: bls_relabel.rc > 1
+  notify: rebuild grub config
+  tags: [boot, grub, config, identity]
+
+# ── GRUB theme ─────────────────────────────────────────────────────────────────
+
+- name: Create GRUB theme directory
+  ansible.builtin.file:
+    path: /boot/grub2/themes/rabble
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+  tags: [boot, grub, theme]
+
+# GRUB as the Pocket Deck. theme.j2 and the pictures are written by RaBbLE-Aether/themes/boot/build.mjs.
+- name: Deploy GRUB theme.txt
+  ansible.builtin.template:
+    src: "{{ aether_repo_root }}/themes/grub/theme.j2"
+    dest: /boot/grub2/themes/rabble/theme.txt
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  notify: rebuild grub config
+  tags: [boot, grub, theme]
+
+- name: Deploy GRUB pictures (RGB, GRUB reads <=24bpp)
+  ansible.builtin.copy:
+    src: "{{ aether_repo_root }}/themes/grub/{{ item }}"
+    dest: "/boot/grub2/themes/rabble/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop: [deck.png, select_w.png, select_c.png, select_e.png]
+  become: true
+  notify: rebuild grub config
+  tags: [boot, grub, theme]
+
+# grub2-mkfont adds the style and size to the name itself: "RaBbLE Mono" becomes "RaBbLE Mono Regular 28". Naming it
+# "... Regular" here (until S360) made "Regular Regular", so no font in the theme ever matched.
+- name: Generate GRUB theme fonts
+  ansible.builtin.command:
+    argv: [grub2-mkfont, "--size={{ item.size }}", "--name={{ item.name }}", "--output=/boot/grub2/themes/rabble/{{ item.file }}{{ item.size }}.pf2", "{{ item.ttf }}"]
+    creates: "/boot/grub2/themes/rabble/{{ item.file }}{{ item.size }}.pf2"
+  vars:
+    k: "{{ (rabble_grub_theme_body | default(16) | float) / 16 }}"
+    mono: "{{ aether_repo_root }}/themes/fonts/ShareTechMono-Regular.ttf"
+    term: /usr/share/fonts/jetbrains-mono-fonts/JetBrainsMono-Regular.otf
+  loop:
+    - { name: "RaBbLE Mono", file: mono, size: "{{ (28 * (k | float)) | round | int }}", ttf: "{{ mono }}" }   # menu
+    - { name: "RaBbLE Mono", file: mono, size: "{{ (22 * (k | float)) | round | int }}", ttf: "{{ mono }}" }   # countdown
+    - { name: "RaBbLE Term", file: term, size: "{{ (12 * (k | float)) | round | int }}", ttf: "{{ term }}" }   # console and editor: 80x24 has to fit the Deck's screen
+  become: true
+  notify: rebuild grub config
+  tags: [boot, grub, theme]
+
+- name: Remove what older RaBbLE GRUB themes left
+  ansible.builtin.shell: |
+    cd /boot/grub2/themes/rabble && n=$(ls noto*.pf2 grub-bg.png 2>/dev/null | wc -l); rm -f noto*.pf2 grub-bg.png; echo "$n"
+  become: true
+  register: grub_old
+  changed_when: grub_old.stdout | trim != '0'
+  notify: rebuild grub config
+  tags: [boot, grub, theme]
+
+# ── vconsole — TTY font ────────────────────────────────────────────────────────
+
+- name: Deploy /etc/vconsole.conf (HiDPI TTY font)
+  ansible.builtin.template:
+    src: vconsole.conf.j2
+    dest: /etc/vconsole.conf
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  notify: reload vconsole font
+  tags: [boot, grub, console, tty]
+
+# ── TTY color palette ──────────────────────────────────────────────────────────
+
+- name: Deploy Aether TTY color palette profile.d script
+  ansible.builtin.template:
+    src: rabble-tty-palette.sh.j2
+    dest: /etc/profile.d/rabble-tty-palette.sh
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  tags: [boot, grub, console, tty, palette]
+
+- name: Deploy themed /etc/issue (login prompt banner, S362)
+  ansible.builtin.template:
+    src: issue.j2
+    dest: /etc/issue
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  tags: [boot, grub, console, tty]
+
+# ── TTY font — Plymouth handoff race fix (S207) ─────────────────────────────
+# systemd-vconsole-setup races Plymouth for console ownership and loses on
+# every observed boot ("All allocated virtual consoles are busy, will not
+# configure key mapping and font"), so ter-v32b above never actually lands.
+# Separately, fbcon=font:TER16x32 on the GRUB cmdline is a dead no-op on this
+# kernel (CONFIG_FONT_8x16 only, no CONFIG_FONT_TER16x32 built in) — full
+# real-boot evidence in files/rabble-console-font.service.
+
+- name: Deploy rabble-console-font.service (reapply TTY font after Plymouth)
+  ansible.builtin.copy:
+    src: rabble-console-font.service
+    dest: /etc/systemd/system/rabble-console-font.service
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  register: console_font_unit
+  tags: [boot, grub, console, tty]
+
+- name: Enable rabble-console-font.service
+  ansible.builtin.systemd:
+    name: rabble-console-font.service
+    enabled: true
+    daemon_reload: "{{ console_font_unit.changed }}"
+  become: true
+  tags: [boot, grub, console, tty]

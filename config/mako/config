@@ -1,0 +1,37 @@
+# mako: behaviour and layout. The look (colours, borders, urgency tiers) is Aether's: RaBbLE-Aether/themes/mako,
+# installed beside this file by `RaBbLE-OS-dotctl.sh apply aether`.
+include=~/.config/mako/rabble-aether
+
+# ── Layout ────────────────────────────────────────────────────────────────────
+width=360
+height=120
+margin=12
+padding=14,16
+anchor=top-right
+layer=overlay
+
+# ── Font ──────────────────────────────────────────────────────────────────────
+font=JetBrainsMono Nerd Font Mono 11
+
+# ── Timeouts ──────────────────────────────────────────────────────────────────
+default-timeout=5000
+ignore-timeout=0
+
+# ── Icons ─────────────────────────────────────────────────────────────────────
+icon-path=/usr/share/icons/Papirus-Dark
+icon-location=left
+max-icon-size=48
+
+# ── Actions ───────────────────────────────────────────────────────────────────
+max-history=50
+
+# ── Urgency ──
+[urgency=low]
+default-timeout=3000
+
+[urgency=normal]
+default-timeout=5000
+
+[urgency=critical]
+border-size=3
+default-timeout=0
