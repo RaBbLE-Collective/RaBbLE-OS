@@ -22,6 +22,13 @@ user_pref("browser.display.background_color.dark", "#0a0010");
 // Normal density — tab height controlled by userChrome.css, not FF compact mode
 user_pref("browser.uidensity", 0);
 
+// ── Scale ───────────────────────────────────────────────────────────
+// VSCodium runs at window.zoomLevel 1 = 1.2x. So that a px token (ring, gap, corner, font) is the same size in both apps,
+// Firefox runs at 1.2x too. devPixelsPerPx is absolute, not a factor: it is the display scale times 1.2. The laptop panel is
+// scale 2 (niri config), so 2.4. On an output at another scale, change it: 1.2 x scale (scale 1.3333 -> 1.6).
+// Web pages scale with it, as VSCodium's editor does.
+user_pref("layout.css.devPixelsPerPx", "2.4");
+
 // ── New tab noise reduction ─────────────────────────────────────────
 user_pref("browser.newtabpage.activity-stream.showSponsored",            false);
 user_pref("browser.newtabpage.activity-stream.showSponsoredTopSites",    false);
