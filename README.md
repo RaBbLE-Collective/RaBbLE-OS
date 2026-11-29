@@ -20,6 +20,6 @@ It clones this repo to `~/RaBbLE-OS` and runs the Ansible bootstrap. A netinstal
 
 All documentation is in the [Grimoire](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-AgentGuide.md): [Agent Guide](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-AgentGuide.md) · [Known Rough Edges](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-KnownRoughEdges.md) · [Roadmap](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-Roadmap.md) · [Commands and layout](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-Reference.md)
 
-## Licence
+## License
 
 Source-available under the RaBbLE Sovereign Accord: free for personal use, commercial use by agreement. See [LICENSE](LICENSE).
