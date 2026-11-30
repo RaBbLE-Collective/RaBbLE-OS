@@ -1,31 +1,79 @@
+<p align="center">
+  <img src="assets/logo.svg" width="128" alt="RaBbLE-OS">
+</p>
+
 <h1 align="center">RaBbLE-OS</h1>
 
-<p align="center">A Fedora 44 setup that becomes the RaBbLE desktop</p>
+<p align="center">The native RaBbLE desktop experience</p>
 
-<p align="center"><code>spark ~ os >> a fresh install, then the whole desktop // %DESKTOP%</code></p>
+<p align="center">
+  <img src="assets/badges/version.svg" alt="Version v0.1.0">
+  <img src="assets/badges/base.svg" alt="Base: Fedora 44">
+  <img src="assets/badges/desktop.svg" alt="Desktop: Hyprland, niri, GNOME">
+  <img src="assets/badges/provision.svg" alt="Provision: Ansible">
+  <img src="assets/badges/status.svg" alt="Status: Developer Preview">
+</p>
 
-I turn a fresh install into the RaBbLE desktop.
+<p align="center">
+  <b><a href="https://joinrabble.world">Site</a></b> ·
+  <b><a href="https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-AgentGuide.md">Docs</a></b> ·
+  <b><a href="https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-KnownRoughEdges.md">Rough Edges</a></b>
+</p>
 
-Hyprland (niri and GNOME are also configured), the RaBbLE theme, boot and login screens, and the tools for the rest of the Collective. I am built with Ansible, so every package and config file comes from this repo.
+---
+
+## Overview
+
+Built on **Fedora 44**, transformed.
+
+I turn a fresh Fedora install into the native RaBbLE desktop. Every package, compositor config, boot screen, login theme, and Collective tool is declared in Ansible and synced from this repo.
 
 > [!NOTE]
-> **Developer Preview.** I target generic x86_64 PCs and I am the author's daily driver, but I am not hardened. Read [Known Rough Edges](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-KnownRoughEdges.md) first, including how to recover from a broken boot.
+> **Developer Preview.** Not hardened. Read [Known Rough Edges](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-KnownRoughEdges.md) first, including how to recover from a broken boot.
 
-## Quickstart
+## Screenshots
 
-**Human.** On a spare machine or VM running stock Fedora 44 (Sway spin), with a network connection:
+| Plymouth Boot | Login (Hyprland) |
+|---|---|
+| ![Plymouth Boot](assets/shots/boot-plymouth.png) | ![Login Screen](assets/shots/boot-login.png) |
+
+<p align="center">
+  <img src="assets/shots/terminal-shell.png" alt="RaBbLE-OS Aether Shell">
+</p>
+
+## Default software
+
+Hyprland is the primary desktop, with niri and GNOME configured alongside, styled with the RaBbLE palette and wired to the rest of the Collective.
+
+| Layer | Included |
+|---|---|
+| **Compositors** | Hyprland (primary), niri, GNOME |
+| **Bar & Shell** | Waybar, Fuzzel, Mako, SwayOSD, `rabble-shell` |
+| **Terminal & CLI** | Kitty, Fastfetch, Yazi |
+| **Apps & Theme** | VSCodium, Firefox, RaBbLE wallpapers and ANSI art |
+| **Collective** | sCoRE, Aether, NeBuLA, Grimoire |
+
+## Getting started
+
+### Fedora bootstrap
+
+On stock Fedora 44, with a network connection, give this to your coding agent or run it yourself:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-OS/main/RaBbLE-OS-Install.sh | bash
 ```
 
-It clones this repo to `~/RaBbLE-OS` and runs the Ansible bootstrap. A netinstall ISO route (Kickstart) is in the reference below.
+It clones this repo and runs the Ansible bootstrap.
 
-**Agent.** Read `RaBbLE-Grimoire/RaBbLE-OS/RaBbLE-OS-AgentGuide.md`, then `AGENT.md`. Edit `config/` and deploy with `RaBbLE-OS-dotctl.sh apply`; add packages in `ansible/packages/manifest.yml`.
+### Netinstall ISO
+
+Start from a clean image: `spells/build-iso.sh` bakes `RaBbLE-OS.ks` into a Fedora netinstall ISO.
+
+The agent guide is `AGENT.md`. Everything else is in the Grimoire.
 
 ## Docs
 
-All documentation is in the [Grimoire](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-AgentGuide.md): [Agent Guide](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-AgentGuide.md) · [Known Rough Edges](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-KnownRoughEdges.md) · [Roadmap](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-Roadmap.md) · [Commands and layout](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-Reference.md)
+[Agent Guide](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-AgentGuide.md) · [Known Rough Edges](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-KnownRoughEdges.md) · [Roadmap](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-Roadmap.md) · [Reference](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-OS/RaBbLE-OS-Reference.md)
 
 ## License
 

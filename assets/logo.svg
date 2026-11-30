@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
+  <title>RaBbLE-OS</title>
+  
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" style="stop-color:var(--rabble-raised,#1a1b2e)"/>
+      <stop offset="100%" style="stop-color:var(--rabble-bg,#0a0010)"/>
+    </radialGradient>
+    <radialGradient id="glyph-m" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" style="stop-color:var(--rabble-pink,#ff79c6)"/>
+      <stop offset="65%" style="stop-color:var(--rabble-magenta,#ff2d9b)"/>
+      <stop offset="100%" style="stop-color:var(--rabble-magenta,#ff2d9b)"/>
+    </radialGradient>
+    <radialGradient id="glyph-c" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" style="stop-color:var(--rabble-text,#e8e6f0)"/>
+      <stop offset="55%" style="stop-color:var(--rabble-cyan,#00f5ff)"/>
+      <stop offset="100%" style="stop-color:var(--rabble-cyan,#00f5ff)"/>
+    </radialGradient>
+    <filter id="glow-m" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feFlood flood-opacity="0.75" result="c" style="flood-color:var(--rabble-magenta,#ff2d9b)"/>
+      <feComposite in="c" in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-c" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feFlood flood-opacity="0.75" result="c" style="flood-color:var(--rabble-cyan,#00f5ff)"/>
+      <feComposite in="c" in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-v" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feFlood flood-opacity="0.7" result="c" style="flood-color:var(--rabble-violet,#bf5fff)"/>
+      <feComposite in="c" in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect x="2" y="2" width="156" height="156" rx="16" fill="url(#bg-glow)" stroke-width="1.5" style="stroke:var(--rabble-border,#2a2840)"/>
+  <!-- Laptop screen -->
+  <rect x="24" y="28" width="112" height="76" rx="6" stroke-width="1.6" style="fill:var(--rabble-bg,#0a0010);stroke:var(--rabble-cyan,#00f5ff)"/>
+  <rect x="28" y="32" width="104" height="68" rx="3" style="fill:var(--rabble-bg,#0a0010)"/>
+  
+  <g transform="translate(80, 66) scale(0.72)">
+    <!-- Left eye + bottom portal (Hot Magenta) -->
+    <g transform="translate(-24, 0)">
+      <ellipse cx="0" cy="31" rx="24" ry="7" stroke-width="1.8" filter="url(#glow-m)" style="fill:var(--rabble-bg,#0a0010);stroke:var(--rabble-magenta,#ff2d9b)"/>
+      <ellipse cx="0" cy="0" rx="10" ry="37" stroke-width="2" filter="url(#glow-m)" style="fill:var(--rabble-text,#e8e6f0);stroke:var(--rabble-magenta,#ff2d9b)"/>
+    </g>
+    <!-- Right eye + top portal (Electric Cyan) -->
+    <g transform="translate(24, 0)">
+      <ellipse cx="0" cy="-31" rx="24" ry="7" stroke-width="1.8" filter="url(#glow-c)" style="fill:var(--rabble-bg,#0a0010);stroke:var(--rabble-cyan,#00f5ff)"/>
+      <ellipse cx="0" cy="0" rx="10" ry="37" stroke-width="2" filter="url(#glow-c)" style="fill:var(--rabble-text,#e8e6f0);stroke:var(--rabble-cyan,#00f5ff)"/>
+    </g>
+  </g>
+
+  <!-- Laptop base -->
+  <polygon points="16,110 144,110 152,126 8,126" stroke-width="1.5" style="fill:var(--rabble-surface,#12132a);stroke:var(--rabble-border,#2a2840)"/>
+  <rect x="64" y="115" width="32" height="5" rx="2" stroke-width="1" style="fill:var(--rabble-raised,#1a1b2e);stroke:var(--rabble-dimmer,#3d3860)"/>
+</svg>
