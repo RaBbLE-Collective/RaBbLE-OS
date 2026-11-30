@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" width="128" alt="RaBbLE-OS">
+  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-OS/assets/logo.svg" width="128" alt="RaBbLE-OS">
 </p>
 
 <h1 align="center">RaBbLE-OS</h1>
@@ -7,11 +7,11 @@
 <p align="center">The native RaBbLE desktop experience</p>
 
 <p align="center">
-  <img src="assets/badges/version.svg" alt="Version v0.1.0">
-  <img src="assets/badges/base.svg" alt="Base: Fedora 44">
-  <img src="assets/badges/desktop.svg" alt="Desktop: Hyprland, niri, GNOME">
-  <img src="assets/badges/provision.svg" alt="Provision: Ansible">
-  <img src="assets/badges/status.svg" alt="Status: Developer Preview">
+  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/assets/badges/version-0.1.0.svg" alt="Version v0.1.0">
+  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-OS/assets/badges/base.svg" alt="Base: Fedora 44">
+  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-OS/assets/badges/desktop.svg" alt="Desktop: Hyprland, niri, GNOME">
+  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-OS/assets/badges/provision.svg" alt="Provision: Ansible">
+  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-OS/assets/badges/status.svg" alt="Status: Developer Preview">
 </p>
 
 <p align="center">
@@ -35,10 +35,10 @@ I turn a fresh Fedora install into the native RaBbLE desktop. Every package, com
 
 | Plymouth Boot | Login (Hyprland) |
 |---|---|
-| ![Plymouth Boot](assets/shots/boot-plymouth.png) | ![Login Screen](assets/shots/boot-login.png) |
+| ![Plymouth Boot](https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-OS/assets/shots/boot-plymouth.png) | ![Login Screen](https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-OS/assets/shots/boot-login.png) |
 
 <p align="center">
-  <img src="assets/shots/terminal-shell.png" alt="RaBbLE-OS Aether Shell">
+  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-OS/assets/shots/terminal-shell.png" alt="RaBbLE-OS Aether Shell">
 </p>
 
 ## Default software
