@@ -1,7 +1,7 @@
 # CONTEXT.md — RaBbLE-OS
 
 ```
-status: daily driver, Developer Preview | milestone: ../RaBbLE-Grimoire/registry/epochs/current.epoch.yml
+status: daily driver, Developer Preview | milestone: ../RaBbLE-Grimoire/registry/current.version.yml
 reconciled: 2026-11-24 (S364)
 ```
 
@@ -12,7 +12,7 @@ Every layer — boot chain, compositor, shell, palette — is the entity made ph
 
 | Track | Status | Workspace |
 |---|---|---|
-| Genesis: bootstrap and Kickstart paths documented and tested | Open; then Echo 1, an installer | `new-horizons` |
+| Genesis: bootstrap and Kickstart paths documented and tested | Open; then the installer, by Exodus (0.2.x) | `new-horizons` |
 | Desktop: niri is the session in use, Hyprland the other | Active | `config/niri`, `config/hypr` |
 | Themes | Moved to `RaBbLE-Aether/themes` (S359); this repo runs its installer | `apply-aether.sh`, `dotctl apply aether` |
 | Boot, login, lock | Drawn by NeBuLA (S360); greeter retry fixed in repo, not deployed (S362) | `apply-aether.sh --boot` |
