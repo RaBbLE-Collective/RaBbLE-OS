@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
+  <title>RaBbLE-OS</title>
+  
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#1a1b2e"/>
+      <stop offset="100%" stop-color="#0a0010"/>
+    </radialGradient>
+    <radialGradient id="glyph-m" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#ff79c6"/>
+      <stop offset="65%" stop-color="#ff2d9b"/>
+      <stop offset="100%" stop-color="#ff2d9b"/>
+    </radialGradient>
+    <radialGradient id="glyph-c" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#e8e6f0"/>
+      <stop offset="55%" stop-color="#00f5ff"/>
+      <stop offset="100%" stop-color="#00f5ff"/>
+    </radialGradient>
+    <filter id="glow-m" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feFlood flood-color="#ff2d9b" flood-opacity="0.75" result="c"/>
+      <feComposite in="c" in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-c" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feFlood flood-color="#00f5ff" flood-opacity="0.75" result="c"/>
+      <feComposite in="c" in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-v" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feFlood flood-color="#bf5fff" flood-opacity="0.7" result="c"/>
+      <feComposite in="c" in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect x="2" y="2" width="156" height="156" rx="16" fill="url(#bg-glow)" stroke="#2a2840" stroke-width="1.5"/>
+  <!-- Laptop screen -->
+  <rect x="24" y="28" width="112" height="76" rx="6" fill="#0a0010" stroke="#00f5ff" stroke-width="1.6"/>
+  <rect x="28" y="32" width="104" height="68" rx="3" fill="#0a0010"/>
+  
+  <g transform="translate(80, 66) scale(0.72)">
+    <!-- Left eye + bottom portal (Hot Magenta) -->
+    <g transform="translate(-24, 0)">
+      <ellipse cx="0" cy="31" rx="24" ry="7" fill="#0a0010" stroke="#ff2d9b" stroke-width="1.8" filter="url(#glow-m)"/>
+      <ellipse cx="0" cy="0" rx="10" ry="37" fill="#f8faff" stroke="#ff2d9b" stroke-width="2" filter="url(#glow-m)"/>
+    </g>
+    <!-- Right eye + top portal (Electric Cyan) -->
+    <g transform="translate(24, 0)">
+      <ellipse cx="0" cy="-31" rx="24" ry="7" fill="#0a0010" stroke="#00f5ff" stroke-width="1.8" filter="url(#glow-c)"/>
+      <ellipse cx="0" cy="0" rx="10" ry="37" fill="#f8faff" stroke="#00f5ff" stroke-width="2" filter="url(#glow-c)"/>
+    </g>
+  </g>
+
+  <!-- Laptop base -->
+  <polygon points="16,110 144,110 152,126 8,126" fill="#12132a" stroke="#2a2840" stroke-width="1.5"/>
+  <rect x="64" y="115" width="32" height="5" rx="2" fill="#1a1b2e" stroke="#3d3860" stroke-width="1"/>
+</svg>
