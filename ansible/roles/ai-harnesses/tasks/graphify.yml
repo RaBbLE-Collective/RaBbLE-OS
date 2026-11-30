@@ -1,0 +1,72 @@
+---
+# graphify — local code graph CLI, the engine behind RaBbLE-Grimoire/spells/graph.sh
+# PyPI: graphifyy (two y's). Apache-2.0 / MIT, used as a tool, never vendored.
+# Ruled S376 (G1, G2): code-only, offline, pinned, installed as an OS package.
+# Plan and supply-chain notes: RaBbLE-Grimoire/log/plans/Code-Docs-and-Graph-Plan-S376.md (B2)
+#
+# Hardening: the wheel is pinned by version AND sha256 (ai-harnesses defaults).
+# get_url refuses a file whose hash differs, then uv installs that local file, so
+# PyPI cannot hand this machine a different graphifyy than the one reviewed.
+# Its dependencies (networkx, tree-sitter grammars, ...) still resolve from PyPI.
+#
+# Bump on purpose: read the changelog and the diff of __main__.py, cli.py,
+# install.py, hooks.py, llm.py, security.py; re-run the offline check
+# (unshare -rn bash spells/graph.sh build all); set graphify_version,
+# graphify_wheel_url and graphify_wheel_sha256 together, and GRAPHIFY_VERSION in
+# spells/graph.sh to match.
+#
+# Never run `graphify install` or `graphify hook install` here: they write
+# assistant-specific files and git hooks. The Collective's own post-commit hook
+# keeps the graph fresh.
+
+- name: Check the installed graphify version
+  ansible.builtin.command: graphify --version
+  register: _graphify_precheck
+  changed_when: false
+  failed_when: false
+  environment:
+    PATH: "{{ ansible_facts['env'].HOME }}/.local/bin:{{ ansible_facts['env'].PATH }}"
+
+# "graphify 0.9.123" when the pinned version is already in place.
+- name: Decide whether graphify needs installing
+  ansible.builtin.set_fact:
+    _graphify_needed: "{{ _graphify_precheck.rc != 0 or _graphify_precheck.stdout | trim != 'graphify ' ~ graphify_version }}"
+
+- name: Create the graphify download directory
+  ansible.builtin.file:
+    path: "{{ graphify_download_dir }}"
+    state: directory
+    mode: '0755'
+  when: _graphify_needed
+
+# The file name must stay the wheel's own name: uv reads version and tags from it.
+- name: Download the pinned graphifyy wheel and check its sha256
+  ansible.builtin.get_url:
+    url: "{{ graphify_wheel_url }}"
+    dest: "{{ graphify_download_dir }}/graphifyy-{{ graphify_version }}-py3-none-any.whl"
+    checksum: "sha256:{{ graphify_wheel_sha256 }}"
+    mode: '0644'
+  when: _graphify_needed
+
+# --force replaces an older pinned version in place.
+- name: Install graphify from the checked wheel via uv tool ([sql] extra for migrations)
+  ansible.builtin.command: >
+    uv tool install --force
+    "graphifyy[sql] @ file://{{ graphify_download_dir }}/graphifyy-{{ graphify_version }}-py3-none-any.whl"
+  register: _graphify_install
+  changed_when: _graphify_install.rc == 0
+  when: _graphify_needed
+  environment:
+    PATH: "{{ ansible_facts['env'].HOME }}/.local/bin:{{ ansible_facts['env'].PATH }}"
+
+- name: Verify graphify is the pinned version
+  ansible.builtin.command: graphify --version
+  register: _graphify_version
+  changed_when: false
+  failed_when: _graphify_version.stdout | trim != 'graphify ' ~ graphify_version
+  environment:
+    PATH: "{{ ansible_facts['env'].HOME }}/.local/bin:{{ ansible_facts['env'].PATH }}"
+
+- name: Report graphify version
+  ansible.builtin.debug:
+    msg: "{{ _graphify_version.stdout }} (first graph: bash RaBbLE-Grimoire/spells/graph.sh build)"

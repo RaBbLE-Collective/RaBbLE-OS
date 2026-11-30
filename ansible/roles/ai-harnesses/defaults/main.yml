@@ -8,6 +8,7 @@ ai_harnesses_opencode_enabled: true
 ai_harnesses_aider_enabled: true
 ai_harnesses_gemini_cli_enabled: true
 ai_harnesses_ollama_enabled: true
+ai_harnesses_graphify_enabled: true
 
 # vLLM: disabled by default — heavy install (several GB, CUDA build).
 # Enable when using sCoRE as a local multi-session inference server.
@@ -27,6 +28,15 @@ ai_harnesses_node_prefix: "{{ ansible_facts['env'].HOME }}/.local"
 
 # Aider uses pipx so it doesn't pollute the system Python env.
 ai_harnesses_aider_model: ""          # blank = aider uses its own default
+
+# graphify: local code graph CLI behind RaBbLE-Grimoire/spells/graph.sh (ruled S376).
+# Pinned by version and wheel sha256; bump all three together, after the review in
+# tasks/graphify.yml, and GRAPHIFY_VERSION in spells/graph.sh with them.
+# Values from https://pypi.org/pypi/graphifyy/0.9.123/json (bdist_wheel), 2026-11-29.
+graphify_version: "0.9.123"
+graphify_wheel_url: "https://files.pythonhosted.org/packages/05/40/65859cebde7608d97f303c3b610c607586a77c3fadc9f18f832720c4b06c/graphifyy-0.9.123-py3-none-any.whl"
+graphify_wheel_sha256: "91d8602f7f6a9d17f53cabd928c5ebf37e334071d542466283684584b5b70b9d"
+graphify_download_dir: "{{ ansible_facts['env'].HOME }}/.cache/rabble/graphify"
 
 # Ollama: pull these models after service starts (can be empty list)
 ai_harnesses_ollama_models:

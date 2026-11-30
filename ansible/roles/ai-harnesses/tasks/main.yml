@@ -38,6 +38,14 @@
   when: ai_harnesses_aider_enabled
   ignore_errors: true
 
+- name: "graphify"
+  ansible.builtin.include_tasks:
+    file: graphify.yml
+    apply: { tags: always }
+  tags: [ai-harnesses, graphify]
+  when: ai_harnesses_graphify_enabled
+  ignore_errors: true
+
 - name: "gemini-cli"
   ansible.builtin.include_tasks:
     file: gemini-cli.yml

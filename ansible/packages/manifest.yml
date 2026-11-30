@@ -1543,6 +1543,8 @@ packages:
   #   opencode          → npm install -g opencode-ai
   #   gemini-cli        → npm install -g @google/gemini-cli
   #   aider             → pipx install aider-chat   (requires: pipx — DNF below)
+  #   graphify          → uv tool install of the pinned graphifyy wheel, sha256-checked, [sql] extra
+  #                       (version, URL, hash in roles/ai-harnesses/defaults; engine of Grimoire spells/graph.sh)
   #   ollama            → curl https://ollama.ai/install.sh | sh  (ships systemd service)
   #   free-claude-code  → git clone + uv sync (requires: uv — curl installer, not DNF)
   #   vllm              → pip venv (disabled by default; heavy GPU install)
